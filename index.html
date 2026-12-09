@@ -3,299 +3,304 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070809">
-  <meta name="description" content="UKnow — образовательная экосистема нового поколения. Искусственный интеллект, программирование, языки и развитие человека.">
-  <meta property="og:title" content="UKnow — Знание меняет масштаб">
-  <meta property="og:description" content="Шесть направлений. Одна философия: превращать знания в реальные навыки.">
+  <meta name="theme-color" content="#080a0d">
+  <meta name="description" content="YouKnow — образовательная экосистема из Узбекистана. Искусственный интеллект, программирование, языки и развитие человека.">
   <meta property="og:type" content="website">
-  <title>UKnow — Образовательная экосистема</title>
+  <meta property="og:title" content="YouKnow — Знания, которые становятся действием">
+  <meta property="og:description" content="Фундаментальные знания и навыки будущего. Старт в Узбекистане — развитие по всей Центральной Азии.">
+  <meta property="og:image" content="assets/statue-reference.webp">
+  <title>YouKnow — Знания, которые становятся действием</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
-  <div class="page-progress" aria-hidden="true"><span id="page-progress-bar"></span></div>
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
-  <header class="site-header" id="site-header">
-    <div class="header-inner shell">
-      <a class="brand" href="#top" aria-label="UKnow — на главную">
-        <span class="brand-mark">U</span><span class="brand-word">Know</span><span class="brand-period">.</span>
+  <header class="header" id="header">
+    <div class="header__inner wrap">
+      <a class="brand" href="#top" aria-label="YouKnow — на главную">
+        <span class="brand__symbol">Y</span><span class="brand__name">YouKnow</span><span class="brand__dot">.</span>
       </a>
-
-      <nav class="desktop-nav" aria-label="Основная навигация">
-        <a href="#directions" data-i18n="nav_directions">Направления</a>
-        <a href="#philosophy" data-i18n="nav_philosophy">Философия</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#about" data-i18n="nav_about">О проекте</a>
+        <a href="#programs" data-i18n="nav_programs">Направления</a>
+        <a href="#vision" data-i18n="nav_vision">Стратегия</a>
         <a href="#founder" data-i18n="nav_founder">Основатель</a>
       </nav>
-
-      <div class="header-actions">
-        <div class="language-switch" role="group" aria-label="Выбор языка">
-          <button type="button" class="language-button is-active" data-lang="ru" aria-pressed="true">RU</button>
-          <button type="button" class="language-button" data-lang="uz" aria-pressed="false">UZ</button>
-          <button type="button" class="language-button" data-lang="en" aria-pressed="false">EN</button>
+      <div class="header__actions">
+        <div class="language" role="group" aria-label="Выбор языка">
+          <button type="button" class="language__button is-active" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" class="language__button" data-lang="uz" aria-pressed="false">UZ</button>
+          <button type="button" class="language__button" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <a class="button button-small button-outline header-cta" href="#founder" data-i18n="nav_about">О проекте <span aria-hidden="true">↗</span></a>
+        <a class="button button--small button--light" href="#contact"><span data-i18n="nav_cta">Связаться</span><span aria-hidden="true">↗</span></a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
           <span></span><span></span>
         </button>
       </div>
     </div>
-
-    <div class="mobile-menu" id="mobile-menu" hidden>
-      <a href="#directions" data-i18n="nav_directions">Направления</a>
-      <a href="#philosophy" data-i18n="nav_philosophy">Философия</a>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Мобильная навигация" hidden>
+      <a href="#about" data-i18n="nav_about">О проекте</a>
+      <a href="#programs" data-i18n="nav_programs">Направления</a>
+      <a href="#vision" data-i18n="nav_vision">Стратегия</a>
       <a href="#founder" data-i18n="nav_founder">Основатель</a>
       <a href="https://t.me/YouKnow_AI" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
-    </div>
+    </nav>
   </header>
 
   <main>
-    <section class="hero section-pad" id="top">
-      <div class="hero-grid shell">
-        <div class="hero-copy">
-          <div class="eyebrow reveal"><span class="eyebrow-line"></span><span data-i18n="hero_eyebrow">ОБРАЗОВАТЕЛЬНАЯ ЭКОСИСТЕМА · 01</span></div>
-          <h1 class="hero-title reveal">
-            <span data-i18n="hero_title_a">Знание — это</span>
-            <span class="hero-title-accent" data-i18n="hero_title_b">начало.</span>
-            <span class="hero-title-outline" data-i18n="hero_title_c">Действие — результат.</span>
-          </h1>
-          <p class="hero-description reveal" data-i18n="hero_description">UKnow объединяет фундаментальные знания и навыки будущего. Изучай, создавай, развивайся — и превращай интеллект в реальные возможности.</p>
-          <div class="hero-actions reveal">
-            <a class="button button-primary" href="#directions"><span data-i18n="hero_cta_primary">Исследовать направления</span><span class="button-arrow" aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#philosophy"><span data-i18n="hero_cta_secondary">Узнать философию</span><span aria-hidden="true">↓</span></a>
+    <!-- HERO -->
+    <section class="hero section" id="top">
+      <div class="hero__grid wrap">
+        <div class="hero__copy">
+          <div class="eyebrow reveal"><span class="eyebrow__line"></span><span data-i18n="hero_eyebrow">ОБРАЗОВАНИЕ · ТЕХНОЛОГИИ · МЫШЛЕНИЕ</span></div>
+          <p class="hero__overline reveal" data-i18n="hero_overline">ОТ УЗБЕКИСТАНА — К БУДУЩЕМУ ОБРАЗОВАНИЯ</p>
+          <h1 class="hero__title reveal" data-i18n-html="hero_title">Знать больше.<br><em>Думать глубже.</em><br>Создавать своё.</h1>
+          <p class="hero__lead reveal" data-i18n="hero_lead">YouKnow объединяет фундаментальные знания и навыки, которые меняют мир: от искусственного интеллекта и программирования до языков, здоровья и самостоятельного мышления.</p>
+          <div class="hero__actions reveal">
+            <a class="button button--primary" href="#programs"><span data-i18n="hero_primary">Исследовать направления</span><span class="button__arrow" aria-hidden="true">↗</span></a>
+            <a class="button button--ghost" href="#about"><span data-i18n="hero_secondary">Идея проекта</span><span aria-hidden="true">↓</span></a>
           </div>
-          <div class="hero-facts reveal" aria-label="UKnow">
-            <div class="hero-fact"><strong>06</strong><span data-i18n="fact_directions">направлений</span></div>
-            <div class="hero-fact"><strong>01</strong><span data-i18n="fact_philosophy">общая философия</span></div>
-            <div class="hero-fact"><strong>∞</strong><span data-i18n="fact_opportunities">возможностей</span></div>
+          <div class="hero__meta reveal">
+            <div><span class="meta__number">01</span><span data-i18n="hero_meta_one">Флагман — YouKnow AI</span></div>
+            <div><span class="meta__number">05</span><span data-i18n="hero_meta_two">Дополнительных направлений</span></div>
+            <div><span class="meta__number">∞</span><span data-i18n="hero_meta_three">Траектории развития</span></div>
           </div>
         </div>
 
-        <div class="hero-visual reveal" aria-label="Античная мраморная скульптура">
-          <div class="visual-orbit orbit-one"></div>
-          <div class="visual-orbit orbit-two"></div>
-          <div class="visual-crosshair crosshair-top" aria-hidden="true"></div>
-          <div class="visual-crosshair crosshair-bottom" aria-hidden="true"></div>
-          <div class="hero-image-frame">
-            <img
-              class="hero-statue"
-              src="https://images.unsplash.com/photo-1664214052690-eb44ab80fdc0?auto=format&fit=crop&w=1200&q=88"
-              alt="Мраморный бюст античного философа на тёмном фоне"
-              fetchpriority="high"
-            >
-            <div class="image-vignette"></div>
-            <div class="image-coordinate">41°18' N<br>69°16' E</div>
-            <div class="image-caption"><span class="caption-dot"></span><span data-i18n="hero_image_caption">МЫСЛИТЬ. СОЗДАВАТЬ. РАСТИ.</span></div>
+        <figure class="hero-art reveal">
+          <div class="hero-art__top"><span>FIG. 01 / HUMAN POTENTIAL</span><span>FERGANA · UZBEKISTAN</span></div>
+          <div class="hero-art__image-wrap">
+            <img src="assets/statue-reference.webp" alt="Белая мраморная скульптура в классическом драпированном одеянии" fetchpriority="high">
+            <div class="hero-art__shade" aria-hidden="true"></div>
+            <div class="hero-art__orb" aria-hidden="true"></div>
           </div>
-          <div class="visual-side-note"><span>UK / 001</span><span>KNOWLEDGE<br>IS A FORCE</span></div>
-          <div class="floating-label"><span class="floating-label-index">01 / 06</span><span data-i18n="hero_floating_label">Путь начинается<br>с вопроса</span></div>
-        </div>
+          <figcaption class="hero-art__caption">
+            <span class="caption__mark">01</span>
+            <span><strong data-i18n="hero_image_title">Разум — главный инструмент будущего.</strong><small data-i18n="hero_image_subtitle">Классическая форма. Современное мышление.</small></span>
+          </figcaption>
+          <span class="hero-art__side-label" aria-hidden="true">KNOWLEDGE / IN MOTION</span>
+        </figure>
       </div>
-      <div class="hero-bottom shell"><span data-i18n="hero_bottom_left">УЗБЕКИСТАН — ТОЧКА ОТСЧЁТА</span><span class="scroll-indicator"><span></span><span data-i18n="scroll_label">ПРОКРУТИ, ЧТОБЫ ИССЛЕДОВАТЬ</span></span><span>UKnow®</span></div>
+      <div class="hero__bottom wrap"><span data-i18n="hero_bottom_left">МЫСЛИТЬ · УЧИТЬСЯ · СОЗДАВАТЬ</span><a href="#about"><span data-i18n="scroll_label">ЛИСТАЙТЕ НИЖЕ</span><span class="scroll-cue">↓</span></a><span>YK / 001</span></div>
     </section>
 
-    <section class="manifesto-strip" aria-label="Манифест UKnow">
-      <div class="manifesto-track" aria-hidden="true">
-        <span>THINK CLEAR</span><i>✳</i><span>LEARN DEEP</span><i>✳</i><span>BUILD REAL</span><i>✳</i><span>STAY CURIOUS</span><i>✳</i>
-        <span>THINK CLEAR</span><i>✳</i><span>LEARN DEEP</span><i>✳</i><span>BUILD REAL</span><i>✳</i><span>STAY CURIOUS</span><i>✳</i>
+    <!-- MANIFESTO -->
+    <section class="manifesto" aria-label="Манифест YouKnow">
+      <div class="manifesto__inner wrap">
+        <span class="manifesto__index">THE PRINCIPLE / 001</span>
+        <p data-i18n-html="manifesto_text">Образование должно давать не только <em>информацию</em>,<br>но и способность превращать её в <strong>действие.</strong></p>
+        <span class="manifesto__symbol" aria-hidden="true">✳</span>
       </div>
     </section>
 
-    <section class="directions section-pad" id="directions">
-      <div class="shell">
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+      <div class="wrap">
         <div class="section-heading reveal">
           <div>
-            <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="directions_eyebrow">ОБЛАСТИ РАЗВИТИЯ · 02</span></div>
-            <h2 class="section-title" data-i18n="directions_title">Выбери свой <span>вектор.</span></h2>
+            <div class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="about_eyebrow">ЗАЧЕМ МЫ СОЗДАЁМ ЭТО · 02</span></div>
+            <h2 class="section-title" data-i18n-html="about_title">Не просто учиться.<br><em>Уметь больше.</em></h2>
           </div>
-          <p class="section-intro" data-i18n="directions_intro">Шесть направлений — от технологий до языков и физического развития. Выбери область, в которой хочешь перейти от интереса к навыку.</p>
+          <p class="section-intro" data-i18n="about_intro">YouKnow задуман как персонализированная образовательная среда, в которой человек может осваивать востребованные знания в удобном формате и связывать обучение с реальными задачами.</p>
         </div>
 
-        <div class="courses-grid">
-          <button class="course-card course-card-featured reveal" type="button" data-course="ai" aria-haspopup="dialog">
-            <div class="card-topline"><span class="card-index">01 / FLAGSHIP</span><span class="status-pill"><span></span><span data-i18n="status_soon">СКОРО ЗАПУСК УРОКОВ</span></span></div>
-            <div class="course-card-main">
-              <div class="course-copy">
-                <span class="course-kicker" data-i18n="ai_kicker">ИНТЕЛЛЕКТУАЛЬНЫЕ ТЕХНОЛОГИИ</span>
-                <h3>YouKnow <em>AI</em></h3>
-                <p data-i18n="ai_short">Нейросети, промпт-инжиниринг и AI-разработка. Учись превращать искусственный интеллект в практический инструмент.</p>
-                <span class="card-link"><span data-i18n="card_explore">Изучить направление</span><b aria-hidden="true">↗</b></span>
-              </div>
-              <div class="ai-orb-wrap" aria-hidden="true"><div class="ai-orb"><span>AI</span></div><div class="ai-orb-ring ring-a"></div><div class="ai-orb-ring ring-b"></div><div class="ai-orb-cross">+</div></div>
-            </div>
-            <span class="card-watermark" aria-hidden="true">01</span>
-          </button>
-
-          <button class="course-card reveal" type="button" data-course="coding" aria-haspopup="dialog">
-            <div class="card-topline"><span class="card-index">02 / BUILD</span><span class="card-open" aria-hidden="true">↗</span></div>
-            <div class="course-icon icon-code" aria-hidden="true"><span>〈/〉</span></div>
-            <h3 data-i18n="coding_title">Программирование</h3>
-            <p data-i18n="coding_short">От первых строк кода до работающих цифровых продуктов.</p>
-            <span class="card-link"><span data-i18n="card_explore">Изучить направление</span><b aria-hidden="true">↗</b></span>
-          </button>
-
-          <button class="course-card reveal" type="button" data-course="health" aria-haspopup="dialog">
-            <div class="card-topline"><span class="card-index">03 / BODY</span><span class="card-open" aria-hidden="true">↗</span></div>
-            <div class="course-icon icon-health" aria-hidden="true"><span>＋</span></div>
-            <h3 data-i18n="health_title">Тренировки и здоровье</h3>
-            <p data-i18n="health_short">Физическая форма, питание, восстановление и дисциплина.</p>
-            <span class="card-link"><span data-i18n="card_explore">Изучить направление</span><b aria-hidden="true">↗</b></span>
-          </button>
-
-          <button class="course-card reveal" type="button" data-course="english" aria-haspopup="dialog">
-            <div class="card-topline"><span class="card-index">04 / GLOBAL</span><span class="card-open" aria-hidden="true">↗</span></div>
-            <div class="course-icon icon-language" aria-hidden="true"><span>EN</span></div>
-            <h3 data-i18n="english_title">Английский язык</h3>
-            <p data-i18n="english_short">Уверенная коммуникация и доступ к международным возможностям.</p>
-            <span class="card-link"><span data-i18n="card_explore">Изучить направление</span><b aria-hidden="true">↗</b></span>
-          </button>
-
-          <button class="course-card reveal" type="button" data-course="german" aria-haspopup="dialog">
-            <div class="card-topline"><span class="card-index">05 / EUROPE</span><span class="card-open" aria-hidden="true">↗</span></div>
-            <div class="course-icon icon-language icon-language-alt" aria-hidden="true"><span>DE</span></div>
-            <h3 data-i18n="german_title">Немецкий язык</h3>
-            <p data-i18n="german_short">Язык для образования, карьеры и общения в немецкоязычной среде.</p>
-            <span class="card-link"><span data-i18n="card_explore">Изучить направление</span><b aria-hidden="true">↗</b></span>
-          </button>
-
-          <button class="course-card reveal" type="button" data-course="russian" aria-haspopup="dialog">
-            <div class="card-topline"><span class="card-index">06 / VOICE</span><span class="card-open" aria-hidden="true">↗</span></div>
-            <div class="course-icon icon-language icon-language-ru" aria-hidden="true"><span>RU</span></div>
-            <h3 data-i18n="russian_title">Русский язык</h3>
-            <p data-i18n="russian_short">Грамотная речь, ясное письмо и сильная коммуникация.</p>
-            <span class="card-link"><span data-i18n="card_explore">Изучить направление</span><b aria-hidden="true">↗</b></span>
-          </button>
+        <div class="about-grid">
+          <article class="about-story reveal">
+            <span class="article-index">A / THE IDEA</span>
+            <h3 data-i18n="about_story_title">Образование, которое развивается вместе с человеком.</h3>
+            <p data-i18n="about_story_p1">Мы строим не набор разрозненных курсов, а основу будущей образовательной экосистемы. Её задача — сделать сложные и важные области знаний понятными, доступными и применимыми.</p>
+            <p data-i18n="about_story_p2">В центре — ученик: его цель, темп, уровень подготовки и интересы. Технологии помогают персонализировать путь, а практика превращает знания в навык.</p>
+            <a class="inline-link" href="#programs"><span data-i18n="about_story_link">Посмотреть направления</span><span aria-hidden="true">↗</span></a>
+          </article>
+          <div class="format-stack reveal">
+            <article class="format-card">
+              <span class="format-card__number">01</span>
+              <div><h3 data-i18n="format_offline_title">Очно в Узбекистане</h3><p data-i18n="format_offline_text">Живое обучение, практические занятия и работа с преподавателем там, где доступен очный формат.</p></div>
+              <span class="format-card__icon" aria-hidden="true">↗</span>
+            </article>
+            <article class="format-card">
+              <span class="format-card__number">02</span>
+              <div><h3 data-i18n="format_online_title">Онлайн по СНГ</h3><p data-i18n="format_online_text">Доступ к обучению из Узбекистана и других стран СНГ — без привязки к одному городу.</p></div>
+              <span class="format-card__icon" aria-hidden="true">⌁</span>
+            </article>
+            <article class="format-card format-card--accent">
+              <span class="format-card__number">03</span>
+              <div><h3 data-i18n="format_personal_title">Персональная траектория</h3><p data-i18n="format_personal_text">Содержание, сложность и темп обучения должны учитывать задачу конкретного человека.</p></div>
+              <span class="format-card__icon" aria-hidden="true">◎</span>
+            </article>
+          </div>
         </div>
-        <div class="directions-footnote reveal"><span class="footnote-symbol">↳</span><span data-i18n="directions_note">Нажми на карточку, чтобы увидеть описание и оставить заявку.</span></div>
       </div>
     </section>
 
-    <section class="philosophy section-pad" id="philosophy">
-      <div class="shell philosophy-grid">
-        <div class="philosophy-visual reveal">
-          <div class="philosophy-image-wrap">
-            <img
-              src="https://images.unsplash.com/photo-1702151740418-3bc6122042a8?auto=format&fit=crop&w=1100&q=88"
-              alt="Античная мраморная женская скульптура"
-              loading="lazy"
-            >
-            <div class="philosophy-image-shade"></div>
-            <div class="philosophy-image-label"><span>FIG. 02</span><span data-i18n="philosophy_image_label">ФОРМА И МЫСЛЬ</span></div>
+    <!-- FLAGSHIP AI -->
+    <section class="flagship section" id="ai">
+      <div class="wrap">
+        <div class="flagship-panel reveal">
+          <div class="flagship-panel__copy">
+            <div class="eyebrow eyebrow--light"><span class="eyebrow__line"></span><span data-i18n="ai_eyebrow">ФЛАГМАНСКОЕ НАПРАВЛЕНИЕ · 03</span></div>
+            <p class="flagship__label">YouKnow / 01</p>
+            <h2>YouKnow <span>AI</span></h2>
+            <p class="flagship__lead" data-i18n="ai_lead">Искусственный интеллект — не просто тема для изучения. Это новый рабочий инструмент. Мы учим понимать его возможности, правильно ставить задачи и создавать с его помощью реальные решения.</p>
+            <div class="ai-topics">
+              <div><span>01</span><strong data-i18n="ai_topic_one">Нейросети и AI-инструменты</strong></div>
+              <div><span>02</span><strong data-i18n="ai_topic_two">Промпт-инжиниринг</strong></div>
+              <div><span>03</span><strong data-i18n="ai_topic_three">AI-разработка и автоматизация</strong></div>
+            </div>
+            <div class="flagship__bottom"><span class="status"><i></i><span data-i18n="ai_status">Развитие программы</span></span><button class="button button--light" type="button" data-open-course="ai"><span data-i18n="ai_cta">Узнать о программе</span><span aria-hidden="true">↗</span></button></div>
           </div>
-          <div class="quote-card"><span class="quote-mark">“</span><blockquote data-i18n="quote_text">Образование — не наполнение сосуда, а зажжение огня.</blockquote><span class="quote-source" data-i18n="quote_source">ИДЕЯ, КОТОРОЙ СЛЕДУЕТ UKNOW</span></div>
-          <div class="visual-index">UK / PHILOSOPHY / 002</div>
+          <div class="flagship-visual" aria-hidden="true">
+            <div class="neural-ring neural-ring--one"></div><div class="neural-ring neural-ring--two"></div><div class="neural-ring neural-ring--three"></div>
+            <div class="neural-core"><span>AI</span><small>INTELLIGENCE / 01</small></div>
+            <span class="neural-point neural-point--one"></span><span class="neural-point neural-point--two"></span><span class="neural-point neural-point--three"></span>
+            <span class="neural-coord neural-coord--top">01 / SYSTEM</span><span class="neural-coord neural-coord--bottom">LEARN → APPLY → BUILD</span>
+          </div>
         </div>
+      </div>
+    </section>
 
+    <!-- PROGRAMS -->
+    <section class="programs section" id="programs">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="programs_eyebrow">ПЯТЬ ОБЛАСТЕЙ РОСТА · 04</span></div><h2 class="section-title" data-i18n-html="programs_title">Разные дисциплины.<br><em>Общий вектор.</em></h2></div>
+          <p class="section-intro" data-i18n="programs_intro">Каждое направление — отдельная траектория, но все они объединены общей идеей: дать человеку инструменты для самостоятельного развития и уверенного движения вперёд.</p>
+        </div>
+        <div class="program-grid">
+          <button class="program-card reveal" type="button" data-open-course="coding" aria-haspopup="dialog">
+            <div class="program-card__head"><span>01 / CODE</span><span class="program-card__arrow">↗</span></div>
+            <div class="emblem emblem--code" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="emblem__outer" cx="60" cy="60" r="48"/><path class="emblem__profile" d="M69 25c-13 0-23 10-23 24v9c-6 4-8 12-4 18l8 8v11h25c7 0 12-5 12-12V68c6-5 9-12 8-20-2-14-12-23-26-23Z"/><path class="emblem__body" d="M39 100c4-13 14-20 31-20 13 0 22 7 27 20"/><path class="emblem__tech" d="M24 43h15m-9-6 6 6-6 6M92 80h14m-7-7 7 7-7 7"/><circle class="emblem__node" cx="30" cy="43" r="3"/><circle class="emblem__node" cx="105" cy="80" r="3"/></svg><span class="emblem__glyph">&lt;/&gt;</span></div>
+            <h3 data-i18n="coding_title">Программирование</h3><p data-i18n="coding_text">От логики и первых строк кода до разработки цифровых продуктов, которыми действительно пользуются.</p><span class="program-card__link"><span data-i18n="program_explore">О направлении</span><b>↗</b></span>
+          </button>
+          <button class="program-card reveal" type="button" data-open-course="german" aria-haspopup="dialog">
+            <div class="program-card__head"><span>02 / DE</span><span class="program-card__arrow">↗</span></div>
+            <div class="emblem emblem--german" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="emblem__outer" cx="60" cy="60" r="48"/><path class="emblem__profile" d="M68 24c-14 0-23 11-23 25v9c-6 4-8 12-3 18l8 8v11h26c6 0 11-5 11-12V67c7-5 9-12 8-20-2-14-13-23-27-23Z"/><path class="emblem__body" d="M38 100c5-13 15-20 32-20 13 0 22 7 27 20"/><path class="emblem__tech" d="M20 35h17v23H20zM24 42h9m-9 6h9m52 22h17m-9-6 9 6-9 6"/><circle class="emblem__node" cx="28" cy="35" r="3"/></svg><span class="emblem__glyph">DE</span></div>
+            <h3 data-i18n="german_title">Немецкий язык</h3><p data-i18n="german_text">Язык для образования, профессиональных возможностей и общения в немецкоязычной среде.</p><span class="program-card__link"><span data-i18n="program_explore">О направлении</span><b>↗</b></span>
+          </button>
+          <button class="program-card reveal" type="button" data-open-course="english" aria-haspopup="dialog">
+            <div class="program-card__head"><span>03 / EN</span><span class="program-card__arrow">↗</span></div>
+            <div class="emblem emblem--english" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="emblem__outer" cx="60" cy="60" r="48"/><path class="emblem__profile" d="M69 25c-13 0-23 10-23 24v9c-6 4-8 12-4 18l8 8v11h25c7 0 12-5 12-12V68c6-5 9-12 8-20-2-14-12-23-26-23Z"/><path class="emblem__body" d="M39 100c4-13 14-20 31-20 13 0 22 7 27 20"/><path class="emblem__tech" d="M20 29h32v19H35l-8 7v-7h-7zM82 75h18m-9-7 9 7-9 7"/><circle class="emblem__node" cx="100" cy="75" r="3"/></svg><span class="emblem__glyph">EN</span></div>
+            <h3 data-i18n="english_title">Английский язык</h3><p data-i18n="english_text">Коммуникация, международное образование и свободный доступ к глобальным знаниям.</p><span class="program-card__link"><span data-i18n="program_explore">О направлении</span><b>↗</b></span>
+          </button>
+          <button class="program-card reveal" type="button" data-open-course="health" aria-haspopup="dialog">
+            <div class="program-card__head"><span>04 / BODY</span><span class="program-card__arrow">↗</span></div>
+            <div class="emblem emblem--health" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="emblem__outer" cx="60" cy="60" r="48"/><path class="emblem__profile" d="M69 25c-13 0-23 10-23 24v9c-6 4-8 12-4 18l8 8v11h25c7 0 12-5 12-12V68c6-5 9-12 8-20-2-14-12-23-26-23Z"/><path class="emblem__body" d="M39 100c4-13 14-20 31-20 13 0 22 7 27 20"/><path class="emblem__tech" d="M16 58h11l6-10 8 21 7-11h9m17 0h9l6-10 7 21 6-11h8"/><circle class="emblem__node" cx="16" cy="58" r="3"/></svg><span class="emblem__glyph">＋</span></div>
+            <h3 data-i18n="health_title">Тренировки и здоровье</h3><p data-i18n="health_text">Сила, выносливость, питание, восстановление и устойчивые привычки на основе знаний.</p><span class="program-card__link"><span data-i18n="program_explore">О направлении</span><b>↗</b></span>
+          </button>
+          <button class="program-card reveal" type="button" data-open-course="russian" aria-haspopup="dialog">
+            <div class="program-card__head"><span>05 / RU</span><span class="program-card__arrow">↗</span></div>
+            <div class="emblem emblem--russian" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="emblem__outer" cx="60" cy="60" r="48"/><path class="emblem__profile" d="M69 25c-13 0-23 10-23 24v9c-6 4-8 12-4 18l8 8v11h25c7 0 12-5 12-12V68c6-5 9-12 8-20-2-14-12-23-26-23Z"/><path class="emblem__body" d="M39 100c4-13 14-20 31-20 13 0 22 7 27 20"/><path class="emblem__tech" d="M20 34h20m-20 9h15m-15 9h20m40 19h20m-10-7 10 7-10 7"/><circle class="emblem__node" cx="20" cy="34" r="3"/></svg><span class="emblem__glyph">Я</span></div>
+            <h3 data-i18n="russian_title">Русский язык</h3><p data-i18n="russian_text">Грамотная речь, ясное письмо, аргументация и уверенная коммуникация.</p><span class="program-card__link"><span data-i18n="program_explore">О направлении</span><b>↗</b></span>
+          </button>
+        </div>
+        <p class="programs-note reveal"><span class="note-dot"></span><span data-i18n="programs_note">Содержание программ формируется. Оставьте заявку, чтобы узнать о запуске выбранного направления.</span></p>
+      </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+    <section class="philosophy section" id="philosophy">
+      <div class="wrap philosophy-grid">
+        <figure class="philosophy-photo reveal">
+          <img src="https://images.unsplash.com/photo-1777047023536-8e47688b77f9?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixid=NHwxMjA3fDA%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=1800" alt="Ночной вид Земли из космоса, фотография NASA с борта космического корабля Orion" loading="lazy" decoding="async">
+          <figcaption><span>FIG. 02 / EARTH</span><span data-i18n="philosophy_photo_caption">ОРБИТА И ЧЕЛОВЕК</span><a href="https://unsplash.com/photos/view-of-planet-earth-from-space-with-clouds-JZz2UYtHo1s" target="_blank" rel="noopener noreferrer">PHOTO: NASA / UNSPLASH ↗</a></figcaption>
+        </figure>
         <div class="philosophy-copy reveal">
-          <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="philosophy_eyebrow">ПРИНЦИПЫ ПРОЕКТА · 03</span></div>
-          <h2 class="section-title" data-i18n="philosophy_title">Вечная мудрость.<br><span>Новый горизонт.</span></h2>
-          <p data-i18n="philosophy_p1">Технологии меняются. Способность думать, задавать вопросы и понимать мир остаётся фундаментом любого развития.</p>
-          <p data-i18n="philosophy_p2">UKnow соединяет классическое стремление к знаниям с практическими навыками современности. Наша цель — не просто передавать информацию, а помогать применять её в реальной жизни.</p>
-          <div class="principles-list">
-            <div class="principle"><span>01</span><div><strong data-i18n="principle_1_title">Фундаментальность</strong><p data-i18n="principle_1_text">Понимать принципы, а не заучивать ответы.</p></div></div>
-            <div class="principle"><span>02</span><div><strong data-i18n="principle_2_title">Практика</strong><p data-i18n="principle_2_text">Проверять знания действием и результатом.</p></div></div>
-            <div class="principle"><span>03</span><div><strong data-i18n="principle_3_title">Самостоятельность</strong><p data-i18n="principle_3_text">Развивать способность учиться на протяжении жизни.</p></div></div>
-          </div>
+          <div class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="philosophy_eyebrow">ПРИНЦИПЫ · 05</span></div>
+          <h2 class="section-title" data-i18n-html="philosophy_title">Вечная ценность знания.<br><em>Новая сила действия.</em></h2>
+          <p data-i18n="philosophy_p1">Античная философия напоминает: развитие начинается с вопроса, сомнения и стремления понять. Современные технологии дают новые инструменты, но не заменяют любознательность, дисциплину и ответственность человека.</p>
+          <p data-i18n="philosophy_p2">Философия YouKnow — соединить фундаментальное мышление с практическими навыками. Не обещать лёгкий путь, а помогать строить собственную траекторию развития.</p>
+          <blockquote><span>“</span><p data-i18n="philosophy_quote">Знание обретает силу, когда становится действием.</p><small>— <span data-i18n="philosophy_quote_source">ПРИНЦИП YOUKNOW</span></small></blockquote>
         </div>
       </div>
     </section>
 
-    <section class="founder section-pad" id="founder">
-      <div class="shell">
-        <div class="founder-top reveal">
-          <div>
-            <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="founder_eyebrow">ОСНОВАТЕЛЬ И МАСШТАБ · 04</span></div>
-            <h2 class="section-title" data-i18n="founder_title">Идея, у которой<br><span>есть направление.</span></h2>
-          </div>
-          <p class="founder-intro" data-i18n="founder_intro">UKnow основан Тимуром Исмаиловым (Larinum). Проект начинается в Узбекистане и ориентирован на развитие доступного современного образования в Центральной Азии.</p>
+    <!-- FOUNDER -->
+    <section class="founder section" id="founder">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="founder_eyebrow">ЧЕЛОВЕК ЗА ИДЕЕЙ · 06</span></div><h2 class="section-title" data-i18n-html="founder_title">Большая идея начинается<br><em>с личной ответственности.</em></h2></div>
+          <p class="section-intro" data-i18n="founder_intro">YouKnow создаёт Тимур Исмаилов — студент Ферганского государственного технического университета и предприниматель, который хочет внести собственный вклад в развитие образования Узбекистана и Центральной Азии.</p>
         </div>
-
         <div class="founder-panel reveal">
-          <div class="founder-identity">
-            <span class="identity-overline" data-i18n="founder_label">ОСНОВАТЕЛЬ UKNOW</span>
-            <div class="identity-monogram" aria-hidden="true">TI<span>.</span></div>
+          <div class="founder-panel__identity">
+            <div class="founder-monogram" aria-hidden="true">TI<span>.</span></div>
+            <span class="founder-panel__label">FOUNDER / LARINUM</span>
             <h3>Тимур<br>Исмаилов</h3>
-            <span class="founder-handle">LARINUM</span>
+            <p data-i18n="founder_role">Основатель YouKnow</p>
           </div>
-          <div class="founder-mission">
-            <span class="mission-index">A NOTE FROM THE FOUNDER / 001</span>
-            <p class="mission-statement" data-i18n="founder_statement">Миссия UKnow — создать среду, в которой знания становятся инструментом для самостоятельной жизни, работы и созидания.</p>
-            <div class="mission-bottom"><span data-i18n="founder_mission_caption">ИДЕЯ UKNOW</span><span>UKnow®</span></div>
-          </div>
-        </div>
-
-        <div class="roadmap reveal">
-          <div class="roadmap-heading"><span data-i18n="roadmap_title">ВЕКТОР РАЗВИТИЯ</span><span>01 — 02</span></div>
-          <div class="roadmap-track">
-            <div class="roadmap-stop is-current">
-              <div class="roadmap-node"><span></span></div>
-              <div class="roadmap-meta"><span class="roadmap-tag" data-i18n="roadmap_start_tag">ЭТАП 01 · СТАРТ</span><strong data-i18n="roadmap_start">Узбекистан</strong><p data-i18n="roadmap_start_desc">Создание и развитие проекта.</p></div>
-            </div>
-            <div class="roadmap-line"><span></span></div>
-            <div class="roadmap-stop roadmap-future">
-              <div class="roadmap-node"><span></span></div>
-              <div class="roadmap-meta"><span class="roadmap-tag" data-i18n="roadmap_future_tag">ЭТАП 02 · МАСШТАБ</span><strong data-i18n="roadmap_future">Центральная Азия</strong><p data-i18n="roadmap_future_desc">Расширение образовательной экосистемы.</p></div>
-            </div>
+          <div class="founder-panel__story">
+            <span class="article-index">B / THE FOUNDER</span>
+            <p class="founder-panel__lead" data-i18n="founder_statement">«Я хочу создать не очередной курс, а собственную образовательную экосистему — ресурс, который помогает человеку учиться, расти и создавать новое».</p>
+            <p data-i18n="founder_text">Мой подход строится на трёх вещах: мышлении, дисциплине и созидании. Идея YouKnow выросла из стремления сделать актуальные знания доступнее и связать обучение с реальными возможностями — от первых шагов до сложных профессиональных задач.</p>
+            <div class="founder-tags"><span>FERGANA STATE TECHNICAL UNIVERSITY</span><span>UZBEKISTAN</span><span>ENTREPRENEURSHIP</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="closing-cta section-pad">
-      <div class="shell closing-inner reveal">
-        <div class="closing-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="closing_eyebrow">СЛЕДУЮЩИЙ ШАГ · 05</span></div>
-        <h2 data-i18n="closing_title">Начни с вопроса.<br><span>Продолжи действием.</span></h2>
-        <p data-i18n="closing_text">Выбери направление, которое поможет тебе двигаться дальше.</p>
-        <a class="button button-primary" href="#directions"><span data-i18n="closing_button">Найти своё направление</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+    <!-- VISION / ROADMAP -->
+    <section class="vision section" id="vision">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow eyebrow--light"><span class="eyebrow__line"></span><span data-i18n="vision_eyebrow">ВЕКТОР РАЗВИТИЯ · 07</span></div><h2 class="section-title section-title--light" data-i18n-html="vision_title">От локального старта<br><em>к широкой системе.</em></h2></div>
+          <p class="section-intro section-intro--light" data-i18n="vision_intro">Долгосрочная цель YouKnow — развить доступную и гибкую образовательную инфраструктуру, которую можно адаптировать для самостоятельного обучения и образовательных учреждений.</p>
+        </div>
+        <div class="roadmap reveal">
+          <article class="roadmap-step roadmap-step--active"><span class="roadmap-step__number">01</span><span class="roadmap-step__status" data-i18n="roadmap_now">ТОЧКА СТАРТА</span><h3 data-i18n="roadmap_uz_title">Узбекистан</h3><p data-i18n="roadmap_uz_text">Развитие бренда, первые образовательные продукты и проверка форматов обучения.</p><span class="roadmap-step__line"></span></article>
+          <article class="roadmap-step"><span class="roadmap-step__number">02</span><span class="roadmap-step__status" data-i18n="roadmap_next">СЛЕДУЮЩИЙ ЭТАП</span><h3 data-i18n="roadmap_ca_title">Центральная Азия</h3><p data-i18n="roadmap_ca_text">Масштабирование онлайн-обучения и адаптация программ для новых аудиторий.</p><span class="roadmap-step__line"></span></article>
+          <article class="roadmap-step"><span class="roadmap-step__number">03</span><span class="roadmap-step__status" data-i18n="roadmap_future">ДОЛГОСРОЧНОЕ ВИДЕНИЕ</span><h3 data-i18n="roadmap_future_title">Образовательная экосистема</h3><p data-i18n="roadmap_future_text">Инструменты и программы для учеников, школ, колледжей, университетов и магистратуры.</p><span class="roadmap-step__line"></span></article>
+        </div>
+        <p class="vision-footnote reveal" data-i18n="vision_note">Дорожная карта отражает стратегическое видение проекта. Этапы и сроки будут уточняться по мере развития.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact section" id="contact">
+      <div class="wrap contact__inner reveal">
+        <div class="contact__copy"><div class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="contact_eyebrow">СЛЕДУЮЩИЙ ШАГ · 08</span></div><h2 class="section-title" data-i18n-html="contact_title">Любое большое развитие<br><em>начинается с вопроса.</em></h2><p data-i18n="contact_text">Расскажите, какое направление вам интересно. Мы сможем сообщить о развитии программы и следующих возможностях.</p></div>
+        <div class="contact__action"><button class="button button--primary button--large" type="button" data-open-course="ai"><span data-i18n="contact_button">Оставить заявку</span><span class="button__arrow" aria-hidden="true">↗</span></button><a class="contact__telegram" href="https://t.me/YouKnow_AI" target="_blank" rel="noopener noreferrer"><span data-i18n="contact_telegram">Или напишите нам в Telegram</span><b>@YouKnow_AI ↗</b></a></div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="shell">
-      <div class="footer-main">
-        <div class="footer-brand-block">
-          <a class="brand footer-brand" href="#top"><span class="brand-mark">U</span><span class="brand-word">Know</span><span class="brand-period">.</span></a>
-          <p data-i18n="footer_tagline">Знания, которые превращаются в возможности.</p>
-        </div>
-        <div class="footer-links">
-          <div class="footer-column"><span class="footer-heading" data-i18n="footer_explore">ИССЛЕДОВАТЬ</span><a href="#directions" data-i18n="nav_directions">Направления</a><a href="#philosophy" data-i18n="nav_philosophy">Философия</a><a href="#founder" data-i18n="nav_founder">Основатель</a></div>
-          <div class="footer-column"><span class="footer-heading" data-i18n="footer_follow">СЛЕДИТЬ</span><a href="https://t.me/YouKnow_AI" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a><span class="footer-muted">@YouKnow_AI</span></div>
-        </div>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand"><a class="brand brand--footer" href="#top"><span class="brand__symbol">Y</span><span class="brand__name">YouKnow</span><span class="brand__dot">.</span></a><p data-i18n="footer_tagline">Знания, которые становятся действием.</p></div>
+        <div class="footer__links"><div><span class="footer__label" data-i18n="footer_explore">ИССЛЕДОВАТЬ</span><a href="#about" data-i18n="nav_about">О проекте</a><a href="#programs" data-i18n="nav_programs">Направления</a><a href="#vision" data-i18n="nav_vision">Стратегия</a></div><div><span class="footer__label" data-i18n="footer_connect">СВЯЗАТЬСЯ</span><a href="https://t.me/YouKnow_AI" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://t.me/YouKnow_AI" target="_blank" rel="noopener noreferrer">@YouKnow_AI ↗</a></div></div>
       </div>
-      <div class="footer-bottom"><span>© <span id="current-year">2026</span> UKnow. <span data-i18n="footer_rights">ВСЕ ПРАВА ЗАЩИЩЕНЫ.</span></span><span>BUILT ON CURIOSITY <b>·</b> LARINUM</span><a href="#top" class="back-to-top" aria-label="Вернуться наверх">↑</a></div>
+      <div class="footer__bottom"><span>© <span id="year"></span> YouKnow / Larinum</span><span data-i18n="footer_location">Основано в Узбекистане · Вектор — Центральная Азия</span><a href="#top" data-i18n="back_top">НАВЕРХ ↑</a></div>
     </div>
   </footer>
 
-  <dialog class="course-dialog" id="course-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-shell">
-      <button class="dialog-close" id="dialog-close" type="button" aria-label="Закрыть окно">×</button>
-      <div class="dialog-content">
-        <div class="eyebrow"><span class="eyebrow-line"></span><span id="dialog-kicker">UKNOW / COURSE</span></div>
-        <span class="dialog-status"><span></span><span data-i18n="status_soon">СКОРО ЗАПУСК УРОКОВ</span></span>
-        <h2 id="dialog-title">YouKnow AI</h2>
-        <p class="dialog-description" id="dialog-description"></p>
-        <div class="dialog-program"><span class="dialog-section-label" data-i18n="dialog_program">ЧТО БУДЕТ В ПРОГРАММЕ</span><ul id="dialog-topics"></ul></div>
-        <div class="dialog-form-wrap">
-          <div class="dialog-form-heading"><span class="dialog-section-label" data-i18n="dialog_interest">ЕСТЬ ИНТЕРЕС К НАПРАВЛЕНИЮ?</span><p data-i18n="dialog_form_intro">Оставь контакт — сообщим о старте и подробностях программы.</p></div>
-          <form id="lead-form" class="lead-form">
-            <input type="hidden" name="course" id="lead-course" value="general">
-            <label><span data-i18n="form_name">Твоё имя</span><input type="text" name="name" autocomplete="name" placeholder="Имя" data-i18n-placeholder="form_name_placeholder" required maxlength="80"></label>
-            <label><span data-i18n="form_contact">Telegram или email</span><input type="text" name="contact" autocomplete="email" placeholder="@username или email" data-i18n-placeholder="form_contact_placeholder" required maxlength="120"></label>
-            <label class="consent-line"><input type="checkbox" name="consent" required><span data-i18n="form_consent">Согласен(на) на связь по оставленным контактам.</span></label>
-            <button class="button button-primary form-submit" type="submit"><span data-i18n="form_submit">Оставить заявку</span><span aria-hidden="true">↗</span></button>
-            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
-            <p class="form-note" data-i18n="form_note">Форма подключается к серверу после настройки адреса приёма заявок. До этого текст заявки можно скопировать.</p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </dialog>
-
-  <noscript><div class="noscript-note">Для работы переключателя языка, анимаций и формы включите JavaScript. Основное содержание сайта доступно без него.</div></noscript>
+  <!-- COURSE / LEAD MODAL -->
+  <div class="modal" id="course-modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <section class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description">
+      <button class="modal__close" type="button" aria-label="Закрыть окно" data-close-modal>×</button>
+      <div class="modal__eyebrow"><span class="eyebrow__line"></span><span data-i18n="modal_eyebrow">ПРЕДВАРИТЕЛЬНАЯ ЗАЯВКА</span></div>
+      <span class="modal__index" id="modal-index">YOUKNOW / 01</span>
+      <h2 id="modal-title">YouKnow AI</h2>
+      <p class="modal__description" id="modal-description"></p>
+      <div class="modal__details"><span data-i18n="modal_topics_label">ЧТО ВНУТРИ НАПРАВЛЕНИЯ</span><ul id="modal-topics"></ul></div>
+      <div class="modal__status"><i></i><span data-i18n="modal_status">Программа находится в разработке. Заявка не является оплатой или подтверждением места.</span></div>
+      <form class="lead-form" id="lead-form">
+        <input type="hidden" id="selected-course" name="course" value="ai">
+        <label><span data-i18n="form_name">Ваше имя</span><input name="name" id="lead-name" type="text" autocomplete="name" required minlength="2" placeholder="Имя"></label>
+        <label><span data-i18n="form_contact">Telegram или email</span><input name="contact" id="lead-contact" type="text" autocomplete="email" required placeholder="@username или email"></label>
+        <label class="form-consent"><input type="checkbox" id="lead-consent" name="consent" value="yes" required><span data-i18n="form_consent">Согласен(на) на связь по оставленному контакту.</span></label>
+        <button class="button button--primary button--submit" type="submit"><span data-i18n="form_submit">Отправить интерес</span><span aria-hidden="true">↗</span></button>
+        <p class="form-note" data-i18n="form_note">До подключения сервиса приёма заявок текст будет подготовлен для отправки в Telegram.</p>
+        <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
+  </div>
 </body>
 </html>
