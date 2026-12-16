@@ -18,6 +18,9 @@ class TasksScreen extends StatefulWidget {
 class _TasksScreenState extends State<TasksScreen> {
   TaskView view = TaskView.today;
   String query = '';
+  // Long lists render in pages so a big backlog stays responsive.
+  static const _page = 100;
+  int shown = _page;
   final quick = TextEditingController();
 
   List<DbRow> _load() {
@@ -48,31 +51,53 @@ class _TasksScreenState extends State<TasksScreen> {
       builder: (context, _) {
         final tasks = _load();
         final grouped = view == TaskView.upcoming;
+        final w = MediaQuery.sizeOf(context).width;
+        final compact = w < BP.compact;
+        final columns = w >= 1100;
+        final todayAll = s.ws.tasksForDay(DateTime.now()).where((t) => t['parent_id'] == null).toList();
+        final todayDone = todayAll.where((t) => t['status'] == 'done').length;
+        final viewTitle = switch (view) { TaskView.today => 'Сегодня', TaskView.upcoming => 'Предстоящие', TaskView.all => 'Все открытые', TaskView.done => 'Выполненные' };
+        final listDone = tasks.where((t) => t['status'] == 'done').length;
+        final quickField = TextField(
+          controller: quick,
+          decoration: InputDecoration(
+            hintText: compact ? 'Быстро добавить задачу' : 'Быстро добавить задачу и нажать Enter',
+            prefixIcon: const Icon(Icons.add, color: C.textDim, size: 20),
+            suffixIcon: compact ? null : const Padding(padding: EdgeInsets.only(right: 12), child: Center(widthFactor: 1, child: Bracket('enter', color: C.textFaint))),
+          ),
+          onSubmitted: _quickAdd,
+        );
+        final search = TextField(
+          decoration: const InputDecoration(hintText: 'Поиск', prefixIcon: Icon(Icons.search, color: C.textDim, size: 20)),
+          onChanged: (v) => setState(() {
+            query = v;
+            shown = _page;
+          }),
+        );
         return PageFrame(
-          eyebrow: 'Workspace',
+          idx: '04',
+          eyebrow: 'Рабочая область',
           title: 'Задачи',
+          subtitle: '${todayAll.length} на сегодня · $todayDone выполнено',
           actions: [Btn('Задача', icon: Icons.add, dense: true, onPressed: () => showTaskEditor(context, dueDate: view == TaskView.today ? dayKey(DateTime.now()) : null))],
           children: [
-            Wrap(spacing: S.sm, runSpacing: S.sm, children: [
-              for (final v in TaskView.values)
-                Tag(switch (v) { TaskView.today => 'Сегодня', TaskView.upcoming => 'Предстоящие', TaskView.all => 'Все открытые', TaskView.done => 'Выполненные' },
-                    selected: view == v, color: C.ion, onTap: () => setState(() => view = v)),
-            ]),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              clipBehavior: Clip.none,
+              child: Row(children: [
+                for (final v in TaskView.values)
+                  Padding(
+                    padding: const EdgeInsets.only(right: S.sm),
+                    child: Tag(switch (v) { TaskView.today => 'Сегодня', TaskView.upcoming => 'Предстоящие', TaskView.all => 'Все открытые', TaskView.done => 'Выполненные' },
+                        selected: view == v, onTap: () => setState(() {
+                          view = v;
+                          shown = _page;
+                        })),
+                  ),
+              ]),
+            ),
             const SizedBox(height: S.lg),
-            Row(children: [
-              Expanded(
-                child: TextField(
-                  controller: quick,
-                  decoration: const InputDecoration(hintText: 'Быстро добавить задачу и нажать Enter', prefixIcon: Icon(Icons.add, color: C.textDim)),
-                  onSubmitted: _quickAdd,
-                ),
-              ),
-              const SizedBox(width: S.md),
-              SizedBox(
-                width: 200,
-                child: TextField(decoration: const InputDecoration(hintText: 'Поиск', prefixIcon: Icon(Icons.search, color: C.textDim)), onChanged: (v) => setState(() => query = v)),
-              ),
-            ]),
+            if (compact) ...[quickField, const SizedBox(height: S.sm), search] else Row(children: [Expanded(child: quickField), const SizedBox(width: S.md), SizedBox(width: 320, child: search)]),
             const SizedBox(height: S.lg),
             if (tasks.isEmpty)
               EmptyState(
@@ -82,20 +107,45 @@ class _TasksScreenState extends State<TasksScreen> {
               )
             else
               Panel(
-                padding: const EdgeInsets.symmetric(horizontal: S.sm, vertical: S.sm),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  for (var i = 0; i < tasks.length; i++) ...[
+                padding: EdgeInsets.fromLTRB(compact ? S.sm : S.lg, S.md, compact ? S.sm : S.lg, S.sm),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 4, 4, S.md),
+                    child: Row(children: [
+                      SizedBox(width: 48, child: Text('01', style: T.label.copyWith(color: C.ember))),
+                      Expanded(child: Text(viewTitle.toUpperCase(), style: T.label)),
+                      if (columns) ...[SizedBox(width: 180, child: Text('ПРОЕКТ', style: T.label)), SizedBox(width: 96, child: Text('ПРИОРИТЕТ', style: T.label))],
+                      SizedBox(width: 44, child: Text(view == TaskView.done ? '${tasks.length}' : '$listDone/${tasks.length}', textAlign: TextAlign.end, style: T.label.copyWith(color: C.mint))),
+                    ]),
+                  ),
+                  const Hairline(soft: false),
+                  for (var i = 0; i < tasks.length && i < shown; i++) ...[
                     if (grouped && (i == 0 || tasks[i]['due_date'] != tasks[i - 1]['due_date']))
-                      Padding(padding: const EdgeInsets.fromLTRB(S.sm, S.md, S.sm, S.xs), child: Eyebrow(humanDay(tasks[i]['due_date'] as String?))),
-                    TaskTile(task: tasks[i]),
-                    if (i < tasks.length - 1) const Divider(indent: 44),
+                      Padding(padding: const EdgeInsets.fromLTRB(S.sm, S.lg, S.sm, S.xs), child: Eyebrow(humanDay(tasks[i]['due_date'] as String?))),
+                    TaskTile(task: tasks[i], columns: columns),
                   ],
+                  if (tasks.length > shown)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: S.md),
+                      child: Center(
+                        child: Btn('Показать ещё ${tasks.length - shown > _page ? _page : tasks.length - shown} из ${tasks.length - shown}',
+                            kind: BtnKind.ghost, dense: true, icon: Icons.expand_more, onPressed: () => setState(() => shown += _page)),
+                      ),
+                    ),
                 ]),
               ),
-            if (view == TaskView.today) ...[
-              const SizedBox(height: S.md),
-              Text('В «Сегодня» входят задачи со сроком на сегодня, запланированные на сегодня и просроченные.', style: T.small),
-            ],
+            const SizedBox(height: S.md),
+            Wrap(alignment: WrapAlignment.spaceBetween, spacing: S.lg, runSpacing: S.sm, children: [
+              if (view == TaskView.today) Text('В «Сегодня» входят задачи со сроком на сегодня, запланированные на сегодня и просроченные.', style: T.small),
+              Wrap(spacing: S.lg, runSpacing: S.xs, children: [
+                for (final (c, l) in const [(C.ember, 'высокий'), (C.textSoft, 'обычный'), (C.textFaint, 'низкий'), (C.rose, 'просрочено')])
+                  Row(mainAxisSize: MainAxisSize.min, children: [
+                    Container(width: 11, height: 11, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: c, width: 1.4))),
+                    const SizedBox(width: 6),
+                    Text(l.toUpperCase(), style: T.label.copyWith(fontSize: 9.5)),
+                  ]),
+              ]),
+            ]),
           ],
         );
       },

@@ -46,3 +46,10 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Visual review renders (regenerate with tool/visual/screens_test.dart)
+/tool/visual/screens/
+# Release binaries stay local; only reports and checksums are versioned
+/releases/**/*.apk
+/releases/**/*.zip
+/releases/**/*.ipa

@@ -25,9 +25,12 @@ String humanDay(String? d) {
 }
 
 class TaskTile extends StatelessWidget {
-  const TaskTile({super.key, required this.task, this.compact = false});
+  const TaskTile({super.key, required this.task, this.compact = false, this.columns = false});
   final DbRow task;
   final bool compact;
+  /// Table layout (Tasks screen on wide screens): project and priority
+  /// move into their own columns.
+  final bool columns;
 
   @override
   Widget build(BuildContext context) {
@@ -39,87 +42,81 @@ class TaskTile extends StatelessWidget {
     final subsDone = subs.where((x) => x['status'] == 'done').length;
     final project = task['project_id'] == null ? null : s.db.get('projects', task['project_id'] as String);
     final spent = task['spent_seconds'] as int;
-    return InkWell(
-      borderRadius: BorderRadius.circular(R.md),
-      onTap: () => showTaskEditor(context, task: task),
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: compact ? 6 : 10, horizontal: S.sm),
-        child: Row(
-          children: [
-            _Check(done: done, color: C.priority(task['priority'] as int), onTap: () => done ? s.ws.reopenTask(task['id'] as String) : s.ws.completeTask(task['id'] as String)),
-            const SizedBox(width: S.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    task['title'] as String,
-                    style: T.body.copyWith(color: done ? C.textFaint : C.text, decoration: done ? TextDecoration.lineThrough : null, decorationColor: C.textFaint),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  if (!compact || due != null || project != null || subs.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 3),
-                      child: Wrap(
-                        spacing: 10,
-                        children: [
-                          if (due != null) Text(humanDay(due), style: T.small.copyWith(color: overdue ? C.flare : C.textDim)),
-                          if (task['recurrence'] != 'none') const Icon(Icons.repeat, size: 13, color: C.textDim),
-                          if (project != null) IconLabel(Icons.folder_outlined, project['title'] as String),
-                          if (subs.isNotEmpty) Text('$subsDone/${subs.length}', style: T.small),
-                          if (spent > 0) IconLabel(Icons.timer_outlined, fmtDuration(spent)),
-                        ],
-                      ),
+    final prio = task['priority'] as int;
+    final state = done
+        ? CheckState.done
+        : overdue
+            ? CheckState.overdue
+            : prio >= 2
+                ? CheckState.high
+                : prio == 1
+                    ? CheckState.mid
+                    : CheckState.normal;
+    final meta = <String>[
+      if (due != null) overdue ? 'Просрочено · ${humanDay(due)}' : humanDay(due),
+      if (project != null && !columns) project['title'] as String,
+      if (subs.isNotEmpty) 'подзадачи $subsDone/${subs.length}',
+      if (spent > 0) fmtDuration(spent),
+    ];
+    return DecoratedBox(
+      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: C.lineSoft))),
+      child: InkWell(
+        onTap: () => showTaskEditor(context, task: task),
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: compact ? 3 : 6),
+          child: Row(
+            children: [
+              CheckDot(
+                state: state,
+                label: done ? 'Вернуть задачу в работу' : 'Отметить выполненной',
+                onTap: () => done ? s.ws.reopenTask(task['id'] as String) : s.ws.completeTask(task['id'] as String),
+              ),
+              const SizedBox(width: S.sm),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      task['title'] as String,
+                      style: T.body.copyWith(color: done ? C.textDim : C.text, decoration: done ? TextDecoration.lineThrough : null, decorationColor: C.textDim),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                ],
+                    if (meta.isNotEmpty || task['recurrence'] != 'none')
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Row(children: [
+                          if (task['recurrence'] != 'none') const Padding(padding: EdgeInsets.only(right: 6), child: Icon(Icons.repeat, size: 13, color: C.textDim)),
+                          Flexible(
+                            child: Text(meta.join(' · '), maxLines: 1, overflow: TextOverflow.ellipsis, style: T.small.copyWith(color: overdue ? C.rose : C.textDim)),
+                          ),
+                        ]),
+                      ),
+                  ],
+                ),
               ),
-            ),
-            if (!done)
-              IconButton(
-                tooltip: 'Focus на задаче',
-                icon: const Icon(Icons.play_circle_outline, color: C.plasma, size: 22),
-                onPressed: () {
-                  FocusScreen.preselect = task;
-                  Nav.to(context, Section.focus);
-                },
-              ),
-          ],
+              if (columns) ...[
+                SizedBox(width: 180, child: Text(project?['title'] as String? ?? '—', style: T.small.copyWith(color: project == null ? C.textFaint : C.textSoft), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                SizedBox(width: 96, child: Text(priorityLabels[prio.clamp(0, 3)], style: T.small.copyWith(color: prio >= 2 && !done ? C.ember : C.textDim))),
+              ],
+              if (!done)
+                RoundIconBtn(
+                  Icons.play_arrow_rounded,
+                  tooltip: 'Focus на задаче',
+                  size: 32,
+                  onTap: () {
+                    FocusScreen.preselect = task;
+                    Nav.to(context, Section.focus);
+                  },
+                )
+              else if (columns)
+                const SizedBox(width: 44),
+            ],
+          ),
         ),
       ),
     );
   }
-}
-
-class _Check extends StatelessWidget {
-  const _Check({required this.done, required this.color, required this.onTap});
-  final bool done;
-  final Color color;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    checked: done,
-    label: done ? 'Вернуть задачу в работу' : 'Отметить выполненной',
-    child: GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Padding(
-        padding: const EdgeInsets.all(9),
-        child: AnimatedContainer(
-          duration: M.fast,
-          width: 22,
-          height: 22,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: done ? C.aurora : Colors.transparent,
-            border: Border.all(color: done ? C.aurora : color.withValues(alpha: 0.9), width: 1.6),
-          ),
-          child: done ? const Icon(Icons.check, size: 14, color: C.void_) : null,
-        ),
-      ),
-    ),
-  );
 }
 
 /// Create/edit a task. Returns when closed.

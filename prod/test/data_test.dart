@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -26,7 +27,28 @@ void main() {
       expect(again.query('tasks').single['title'], 'Секрет');
       again.close();
       final raw = File(path).readAsBytesSync();
-      expect(String.fromCharCodes(raw).contains('Секрет'), isFalse);
+      // Compare raw UTF-8 bytes (a latin-1 view of the file can never contain Cyrillic).
+      final needle = utf8.encode('Секрет');
+      bool has(List<int> h) {
+        for (var i = 0; i + needle.length <= h.length; i++) {
+          var ok = true;
+          for (var j = 0; j < needle.length && ok; j++) {
+            ok = h[i + j] == needle[j];
+          }
+          if (ok) return true;
+        }
+        return false;
+      }
+      expect(has(raw), isFalse);
+      for (final f in [File('$path-wal')].where((f) => f.existsSync())) {
+        expect(has(f.readAsBytesSync()), isFalse);
+      }
+      // Control: the same check does find the title in an unencrypted file.
+      final plainPath = '${dir.path}/plain.db';
+      final plain = Db.open(plainPath, deviceId: 'd');
+      Workspace(plain).createTask(title: 'Секрет');
+      plain.close();
+      expect(has(File(plainPath).readAsBytesSync()) || (File('$plainPath-wal').existsSync() && has(File('$plainPath-wal').readAsBytesSync())), isTrue);
       expect(String.fromCharCodes(raw.sublist(0, 15)) == 'SQLite format 3', isFalse);
     });
 

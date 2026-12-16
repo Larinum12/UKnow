@@ -11,12 +11,31 @@ const horizonLabels = {'long': 'Долгосрочная', 'mid': 'Средне�
 const projectStatusLabels = {'planned': 'Запланирован', 'active': 'Активен', 'paused': 'На паузе', 'done': 'Завершён'};
 const goalCategories = {'career': 'Карьера', 'business': 'Бизнес', 'learning': 'Обучение', 'health': 'Здоровье', 'fitness': 'Спорт', 'finance': 'Финансы', 'personal': 'Личное', 'general': 'Общее'};
 
-class ProjectsScreen extends StatelessWidget {
+class ProjectsScreen extends StatefulWidget {
   const ProjectsScreen({super.key});
+  @override
+  State<ProjectsScreen> createState() => _ProjectsScreenState();
+}
+
+class _ProjectsScreenState extends State<ProjectsScreen> {
+  /// Project opened inline, so the shell (sidebar, tab bar) stays in place.
+  String? openId;
+
+  void open(String id) => setState(() => openId = id);
+  void close() => setState(() => openId = null);
 
   @override
   Widget build(BuildContext context) {
     final s = context.s;
+    if (openId != null) {
+      return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) close();
+        },
+        child: _ProjectDetail(id: openId!, onBack: close),
+      );
+    }
     return ListenableBuilder(
       listenable: s.db.watch(['goals', 'projects', 'tasks']),
       builder: (context, _) {
@@ -24,22 +43,23 @@ class ProjectsScreen extends StatelessWidget {
         final projects = s.db.query('projects', where: "status != 'done'", orderBy: 'priority DESC, created_at');
         final done = s.db.query('projects', where: "status = 'done'", orderBy: 'updated_at DESC', limit: 20);
         return PageFrame(
-          eyebrow: 'Workspace',
+          idx: '05',
+          eyebrow: 'Рабочая область',
           title: 'Цели и проекты',
           actions: [
             Btn('Цель', icon: Icons.flag_outlined, dense: true, kind: BtnKind.ghost, onPressed: () => editGoal(context)),
             Btn('Проект', icon: Icons.add, dense: true, onPressed: () => editProject(context)),
           ],
           children: [
-            const SectionTitle('Цели'),
+            SectionTitle('Цели', idx: 'A', trailing: Text('${goals.length}', style: T.label)),
             if (goals.isEmpty)
               EmptyState(icon: Icons.flag_outlined, title: 'Целей пока нет', hint: 'Цель связывает проекты и задачи. Product может разложить большую цель на шаги.', action: Btn('Создать цель', dense: true, onPressed: () => editGoal(context))),
-            AdaptiveGrid(minTile: 320, children: [for (final g in goals) _GoalCard(goal: g)]),
-            const SectionTitle('Проекты'),
+            AdaptiveGrid(minTile: 340, children: [for (final (i, g) in goals.indexed) _GoalCard(goal: g, n: i + 1)]),
+            SectionTitle('Проекты', idx: 'B', trailing: Text('${projects.length}', style: T.label)),
             if (projects.isEmpty) EmptyState(icon: Icons.folder_open, title: 'Нет активных проектов'),
-            AdaptiveGrid(minTile: 320, children: [for (final p in projects) _ProjectCard(project: p)]),
+            for (final p in projects) Padding(padding: const EdgeInsets.only(bottom: S.md), child: _ProjectRow(project: p)),
             if (done.isNotEmpty) ...[
-              const SectionTitle('Завершённые'),
+              SectionTitle('Завершённые', idx: 'C', trailing: Text('${done.length}', style: T.label)),
               Wrap(spacing: S.sm, runSpacing: S.sm, children: [for (final p in done) Tag('✓ ${p['title']}', onTap: () => openProject(context, p))]),
             ],
           ],
@@ -50,8 +70,9 @@ class ProjectsScreen extends StatelessWidget {
 }
 
 class _GoalCard extends StatelessWidget {
-  const _GoalCard({required this.goal});
+  const _GoalCard({required this.goal, required this.n});
   final DbRow goal;
+  final int n;
   @override
   Widget build(BuildContext context) {
     final s = context.s;
@@ -59,26 +80,27 @@ class _GoalCard extends StatelessWidget {
     final projects = s.db.count('projects', where: 'goal_id = ?', args: [goal['id']]);
     final tasks = s.db.count('tasks', where: "goal_id = ? AND status != 'done'", args: [goal['id']]);
     return Panel(
+      crosshairs: true,
       onTap: () => editGoal(context, goal: goal),
-      child: Row(children: [
-        Ring(value: p, size: 62, color: C.ion, child: Text('${(p * 100).round()}%', style: T.mono.copyWith(color: C.text, fontSize: 12))),
-        const SizedBox(width: S.lg),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Eyebrow('${horizonLabels[goal['horizon']]} · ${goalCategories[goal['category']] ?? goal['category']}'),
-            const SizedBox(height: 4),
-            Text(goal['title'] as String, style: T.h3, maxLines: 2, overflow: TextOverflow.ellipsis),
-            const SizedBox(height: 4),
-            Text(
-                [
-                  if (goal['target_value'] != null) '${_num(goal['current_value'])} / ${_num(goal['target_value'])} ${goal['unit'] ?? ''}',
-                  if (goal['due_date'] != null) 'до ${humanDay(goal['due_date'] as String)}',
-                  'проектов: $projects',
-                  'задач: $tasks',
-                ].join(' · '),
-                style: T.small),
-          ]),
-        ),
+      semanticLabel: 'Цель: ${goal['title']}, ${(p * 100).round()}%',
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: Text(n.toString().padLeft(2, '0'), style: T.metricXL.copyWith(fontSize: 44, color: C.ghost))),
+          Ring(value: p, size: 58, stroke: 2, color: C.ember, child: Text('${(p * 100).round()}%', style: T.label.copyWith(color: C.text, letterSpacing: 0.5))),
+        ]),
+        const SizedBox(height: S.lg),
+        Text('${horizonLabels[goal['horizon']]} · ${goalCategories[goal['category']] ?? goal['category']}'.toUpperCase(), style: T.label.copyWith(color: C.ember)),
+        const SizedBox(height: 8),
+        Text(goal['title'] as String, style: T.h2.copyWith(fontSize: 19), maxLines: 2, overflow: TextOverflow.ellipsis),
+        const SizedBox(height: 6),
+        Text(
+            [
+              if (goal['target_value'] != null) '${_num(goal['current_value'])} / ${_num(goal['target_value'])} ${goal['unit'] ?? ''}'.trim(),
+              if (goal['due_date'] != null) 'до ${humanDay(goal['due_date'] as String)}',
+              'проектов: $projects',
+              'задач: $tasks',
+            ].join(' · '),
+            style: T.small),
       ]),
     );
   }
@@ -89,86 +111,173 @@ String _num(Object? v) {
   return d == d.roundToDouble() ? d.toInt().toString() : d.toStringAsFixed(1);
 }
 
-class _ProjectCard extends StatelessWidget {
-  const _ProjectCard({required this.project});
+class _StatusChip extends StatelessWidget {
+  const _StatusChip(this.status);
+  final String status;
+  @override
+  Widget build(BuildContext context) {
+    final c = switch (status) { 'active' => C.mint, 'paused' => C.textDim, 'done' => C.mint, _ => C.textSoft };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(6), border: Border.all(color: c.withValues(alpha: 0.4)), color: c.withValues(alpha: 0.06)),
+      child: Text((projectStatusLabels[status] ?? status).toUpperCase(), style: T.label.copyWith(color: c, fontSize: 9.5)),
+    );
+  }
+}
+
+class _ProjectRow extends StatelessWidget {
+  const _ProjectRow({required this.project});
   final DbRow project;
   @override
   Widget build(BuildContext context) {
     final s = context.s;
     final (d, n) = s.ws.projectProgress(project['id'] as String);
     final goal = project['goal_id'] == null ? null : s.db.get('goals', project['goal_id'] as String);
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+    final meta = Text(['$d из $n задач', if (project['due_date'] != null) 'срок ${humanDay(project['due_date'] as String)}', if (goal != null) 'цель: ${goal['title']}'].join(' · '), style: T.small, maxLines: 2, overflow: TextOverflow.ellipsis);
+    final progress = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Bar(value: n == 0 ? 0 : d / n, color: C.ember, height: 2),
+      const SizedBox(height: 8),
+      Text('$d / $n', style: T.label),
+    ]);
     return Panel(
       onTap: () => openProject(context, project),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Expanded(child: Text(project['title'] as String, style: T.h3, maxLines: 1, overflow: TextOverflow.ellipsis)),
-          Tag(projectStatusLabels[project['status']]!, color: project['status'] == 'active' ? C.plasma : C.textDim, selected: project['status'] == 'active'),
-        ]),
-        if ((project['description'] as String).isNotEmpty) ...[
-          const SizedBox(height: 6),
-          Text(project['description'] as String, style: T.small, maxLines: 2, overflow: TextOverflow.ellipsis),
-        ],
-        const SizedBox(height: S.md),
-        Bar(value: n == 0 ? 0 : d / n, color: C.plasma),
-        const SizedBox(height: 6),
-        Text(['$d из $n задач', if (project['due_date'] != null) 'срок ${humanDay(project['due_date'] as String)}', if (goal != null) 'цель: ${goal['title']}'].join(' · '), style: T.small),
+      semanticLabel: 'Проект: ${project['title']}',
+      child: Row(children: [
+        Container(
+          width: 46,
+          height: 46,
+          decoration: BoxDecoration(color: C.sunken, borderRadius: BorderRadius.circular(R.md), border: Border.all(color: C.line)),
+          child: const Icon(Icons.account_tree_outlined, size: 19, color: C.ember),
+        ),
+        const SizedBox(width: S.lg),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(project['title'] as String, style: T.h2, maxLines: 1, overflow: TextOverflow.ellipsis),
+            const SizedBox(height: 4),
+            meta,
+            if (!wide) ...[const SizedBox(height: S.md), progress],
+          ]),
+        ),
+        if (wide) ...[const SizedBox(width: S.xl), SizedBox(width: 220, child: progress), const SizedBox(width: S.xl), _StatusChip(project['status'] as String)],
+        const SizedBox(width: S.md),
+        const IgnorePointer(child: RoundIconBtn(Icons.chevron_right, tooltip: 'Открыть проект')),
       ]),
     );
   }
 }
 
 void openProject(BuildContext context, DbRow project) {
-  Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => AppScope(services: context.s, child: _ProjectPage(id: project['id'] as String))));
+  final host = context.findAncestorStateOfType<_ProjectsScreenState>();
+  if (host != null) {
+    host.open(project['id'] as String);
+    return;
+  }
+  Navigator.of(context).push(MaterialPageRoute<void>(
+    builder: (ctx) => AppScope(
+      services: context.s,
+      child: Scaffold(body: SignalBackground(child: _ProjectDetail(id: project['id'] as String, onBack: () => Navigator.of(ctx).pop()))),
+    ),
+  ));
 }
 
-class _ProjectPage extends StatelessWidget {
-  const _ProjectPage({required this.id});
+class _ProjectDetail extends StatelessWidget {
+  const _ProjectDetail({required this.id, required this.onBack});
   final String id;
+  final VoidCallback onBack;
   @override
   Widget build(BuildContext context) {
     final s = context.s;
-    return Scaffold(
-      appBar: AppBar(backgroundColor: Colors.transparent),
-      extendBodyBehindAppBar: true,
-      body: SpaceBackground(
-        child: ListenableBuilder(
-          listenable: s.db.watch(['projects', 'tasks']),
-          builder: (context, _) {
-            final p = s.db.get('projects', id);
-            if (p == null) return const SizedBox();
-            final open = s.ws.openTasks(projectId: id);
-            final done = s.db.query('tasks', where: "project_id = ? AND status = 'done' AND parent_id IS NULL", args: [id], orderBy: 'completed_at DESC');
-            final (d, n) = s.ws.projectProgress(id);
-            return PageFrame(
-              eyebrow: 'Проект · ${projectStatusLabels[p['status']]}',
-              title: p['title'] as String,
-              actions: [
-                IconButton(onPressed: () => editProject(context, project: p), icon: const Icon(Icons.edit_outlined, color: C.textDim)),
-                Btn('Задача', icon: Icons.add, dense: true, onPressed: () => showTaskEditor(context, projectId: id, goalId: p['goal_id'] as String?)),
-              ],
-              children: [
-                if ((p['description'] as String).isNotEmpty) Text(p['description'] as String, style: T.bodyDim),
+    return ListenableBuilder(
+      listenable: s.db.watch(['projects', 'tasks', 'goals']),
+      builder: (context, _) {
+        final p = s.db.get('projects', id);
+        if (p == null) {
+          return PageFrame(title: 'Проект удалён', leading: _BackLink(onBack: onBack), children: [Text('Этот проект больше не существует.', style: T.bodyDim)]);
+        }
+        final open = s.ws.openTasks(projectId: id);
+        final done = s.db.query('tasks', where: "project_id = ? AND status = 'done' AND parent_id IS NULL", args: [id], orderBy: 'completed_at DESC');
+        final (d, n) = s.ws.projectProgress(id);
+        final goal = p['goal_id'] == null ? null : s.db.get('goals', p['goal_id'] as String);
+        final due = p['due_date'] as String?;
+        final left = due == null ? null : parseDay(due).difference(startOfDay(DateTime.now())).inDays;
+        final compact = MediaQuery.sizeOf(context).width < BP.compact;
+        Widget stat(String label, String value, {Color color = C.text}) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(label.toUpperCase(), style: T.label),
+              const SizedBox(height: 10),
+              Text(value, style: (compact ? T.figure : T.metric.copyWith(fontSize: 28)).copyWith(color: color), maxLines: 1, overflow: TextOverflow.ellipsis),
+            ]);
+        final stats = [
+          stat('Прогресс', '$d / $n'),
+          stat('Срок', due == null ? '—' : humanDay(due)),
+          stat('Осталось', left == null ? '—' : (left < 0 ? 'просрочен' : '$left дн.'), color: left != null && left < 0 ? C.rose : C.text),
+          stat('Цель', goal?['title'] as String? ?? '—'),
+        ];
+        return PageFrame(
+          leading: _BackLink(onBack: onBack),
+          idx: '05',
+          eyebrow: 'Проект · ${projectStatusLabels[p['status']]}',
+          title: p['title'] as String,
+          actions: [
+            Btn('Изменить', icon: Icons.edit_outlined, dense: true, kind: BtnKind.ghost, onPressed: () => editProject(context, project: p, onDeleted: onBack)),
+            Btn('Задача', icon: Icons.add, dense: true, onPressed: () => showTaskEditor(context, projectId: id, goalId: p['goal_id'] as String?)),
+          ],
+          children: [
+            Panel(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                if (compact)
+                  Wrap(runSpacing: S.lg, children: [for (final w in stats) FractionallySizedBox(widthFactor: 0.5, child: w)])
+                else
+                  IntrinsicHeight(
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      for (final (i, w) in stats.indexed) ...[
+                        if (i > 0) const Padding(padding: EdgeInsets.symmetric(horizontal: S.lg), child: VerticalDivider(width: 1, color: C.line)),
+                        Expanded(child: w),
+                      ],
+                    ]),
+                  ),
                 const SizedBox(height: S.lg),
-                Bar(value: n == 0 ? 0 : d / n, color: C.plasma, height: 8),
-                const SizedBox(height: 6),
-                Text('$d из $n задач выполнено', style: T.small),
-                const SectionTitle('Открытые задачи'),
-                if (open.isEmpty) Text('Нет открытых задач.', style: T.bodyDim),
-                Panel(padding: const EdgeInsets.all(S.sm), child: Column(children: [for (final t in open) TaskTile(task: t)])),
-                if (done.isNotEmpty) ...[
-                  const SectionTitle('Выполненные'),
-                  Panel(padding: const EdgeInsets.all(S.sm), child: Column(children: [for (final t in done) TaskTile(task: t, compact: true)])),
-                ],
-              ],
-            );
-          },
-        ),
-      ),
+                Bar(value: n == 0 ? 0 : d / n, color: C.ember, height: 3),
+                const SizedBox(height: S.sm),
+                Text('$d из $n ${n == 1 ? 'задачи' : 'задач'} выполнено', style: T.small),
+              ]),
+            ),
+            if ((p['description'] as String).isNotEmpty) ...[const SizedBox(height: S.lg), Text(p['description'] as String, style: T.bodySoft)],
+            SectionTitle('Открытые задачи', idx: '01', trailing: Text('${open.length}', style: T.label)),
+            if (open.isEmpty) Text('Нет открытых задач.', style: T.bodyDim) else Panel(padding: const EdgeInsets.symmetric(horizontal: S.md, vertical: S.xs), child: Column(children: [for (final t in open) TaskTile(task: t)])),
+            SectionTitle('Выполненные', idx: '02', trailing: Text('${done.length}', style: T.label)),
+            if (done.isEmpty) Text('Пока нет выполненных задач в этом проекте.', style: T.bodyDim) else Panel(padding: const EdgeInsets.symmetric(horizontal: S.md, vertical: S.xs), child: Column(children: [for (final t in done) TaskTile(task: t, compact: true)])),
+          ],
+        );
+      },
     );
   }
 }
 
-Future<void> editProject(BuildContext context, {DbRow? project}) async {
+class _BackLink extends StatelessWidget {
+  const _BackLink({required this.onBack});
+  final VoidCallback onBack;
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        label: 'Назад к целям и проектам',
+        excludeSemantics: true,
+        child: InkWell(
+          onTap: onBack,
+          borderRadius: BorderRadius.circular(R.sm),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.arrow_back, size: 15, color: C.textSoft),
+              const SizedBox(width: 8),
+              Text('ЦЕЛИ И ПРОЕКТЫ', style: T.label.copyWith(color: C.textSoft)),
+            ]),
+          ),
+        ),
+      );
+}
+
+Future<void> editProject(BuildContext context, {DbRow? project, VoidCallback? onDeleted}) async {
   final s = context.s;
   final title = TextEditingController(text: project?['title'] as String? ?? '');
   final desc = TextEditingController(text: project?['description'] as String? ?? '');
@@ -218,7 +327,7 @@ Future<void> editProject(BuildContext context, {DbRow? project}) async {
                   s.db.delete('projects', project['id'] as String);
                 });
                 if (ctx.mounted) Navigator.pop(ctx);
-                if (context.mounted && Navigator.of(context).canPop()) Navigator.of(context).pop();
+                onDeleted?.call();
               }
             }),
           Btn('Сохранить', dense: true, onPressed: () {

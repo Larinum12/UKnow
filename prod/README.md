@@ -14,16 +14,15 @@
 ## Запуск для разработки
 ```bash
 flutter pub get
-flutter test            # 60 тестов: данные, агент, UI на 3 размерах
-flutter run -d windows  # или android / ios
+flutter analyze
+flutter test                                   # 79 тестов: данные, агент, UI, нагрузка
+xvfb-run -a flutter test integration_test -d linux   # сквозной тест реального приложения
+flutter run -d windows                         # или android / ios
 ```
-Нужен Flutter 3.50.3. Шифрование базы собирается автоматически (build hooks `sqlite3` → SQLite3MultipleCiphers).
+Нужен Flutter 3.50.3. Шифрование базы подключается автоматически: build hook пакета `sqlite3` берёт SQLite3MultipleCiphers.
 
-## Сборки
-GitHub Actions (`.github/workflows/prod.yml`) на каждый push в `prod/`:
-- `prod-android-apk`: APK по архитектурам (подписан debug-ключом, для установки вручную);
-- `prod-windows-x64`: zip, распаковать и запустить `prod.exe`;
-- `prod-ios-unsigned`: сборка без подписи (проверка компиляции; для iPhone нужен Apple Developer аккаунт).
+## Сборки v1.0.0
+Готовые файлы и отчёты лежат в [`releases/v1.0.0/`](releases/v1.0.0/). Как собрать и установить на Android, Windows и iOS, описано в [INSTALLATION-GUIDE](releases/v1.0.0/INSTALLATION-GUIDE.md). Известные ограничения — в [KNOWN-ISSUES](releases/v1.0.0/KNOWN-ISSUES.md).
 
 ## AI
 - Свой ключ DeepSeek: Настройки → Product (ключ хранится только в хранилище ОС).

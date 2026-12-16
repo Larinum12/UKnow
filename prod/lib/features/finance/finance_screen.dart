@@ -36,56 +36,92 @@ class _FinanceScreenState extends State<FinanceScreen> {
         final main = currencies.firstOrNull ?? 'UZS';
         final byCat = s.ws.expensesByCategory(from, to, main);
         final entries = s.db.query('finance_entries', where: 'occurred_on >= ? AND occurred_on < ?', args: [dayKey(from), dayKey(to)], orderBy: 'occurred_on DESC, created_at DESC');
+        final w = MediaQuery.sizeOf(context).width;
+        final compact = w < BP.compact;
+        final monthTitle = DateFormat('LLLL yyyy', 'ru').format(month);
+        Widget hero(String c, int i) {
+          final (inc, exp) = totals[c]!;
+          final bal = inc - exp;
+          return Panel(
+            crosshairs: i == 0,
+            glow: i == 0 ? C.ember : null,
+            glowAt: const Alignment(1, -1),
+            semanticLabel: 'Баланс $c: ${_money.format(bal)}',
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Expanded(child: Eyebrow('Баланс · $c', idx: (i + 1).toString().padLeft(2, '0'))),
+                if (!compact) const Bracket('локально'),
+              ]),
+              SizedBox(height: compact ? S.lg : S.xxl),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text('${bal < 0 ? '−' : ''}${_money.format(bal.abs())}', style: T.metricXL.copyWith(fontSize: compact ? 44 : 72, color: bal < 0 ? C.rose : C.text)),
+              ),
+              const SizedBox(height: S.lg),
+              Wrap(spacing: S.xxl, runSpacing: S.md, children: [
+                for (final (label, v, col, icon) in [('Доход', inc, C.mint, Icons.arrow_upward), ('Расход', exp, C.rose, Icons.arrow_downward)])
+                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Row(mainAxisSize: MainAxisSize.min, children: [Icon(icon, size: 12, color: col), const SizedBox(width: 4), Text(label.toUpperCase(), style: T.label.copyWith(color: col))]),
+                    const SizedBox(height: 6),
+                    Text(_money.format(v), style: T.figure.copyWith(fontSize: 20)),
+                  ]),
+              ]),
+            ]),
+          );
+        }
+
+        final cats = byCat.isEmpty
+            ? null
+            : Panel(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  CardHeader('Расходы по категориям', trailing: Bracket(main)),
+                  DonutChart(values: byCat.values.toList(), labels: byCat.keys.map((k) => expenseCategories[k] ?? k).toList()),
+                ]),
+              );
         return PageFrame(
-          eyebrow: 'Учёт без банков — данные только у вас',
+          idx: '10',
+          eyebrow: 'Учёт без банков',
           title: 'Финансы',
+          subtitle: 'Данные только у вас',
           actions: [
             Btn('Расход', icon: Icons.remove, dense: true, kind: BtnKind.ghost, onPressed: () => _add(context, 'expense')),
             Btn('Доход', icon: Icons.add, dense: true, onPressed: () => _add(context, 'income')),
           ],
           children: [
             Row(children: [
-              IconButton(onPressed: () => setState(() => month = DateTime(month.year, month.month - 1)), icon: const Icon(Icons.chevron_left, color: C.text)),
-              Text(DateFormat('LLLL yyyy', 'ru').format(month), style: T.h3),
-              IconButton(onPressed: () => setState(() => month = DateTime(month.year, month.month + 1)), icon: const Icon(Icons.chevron_right, color: C.text)),
+              RoundIconBtn(Icons.chevron_left, tooltip: 'Предыдущий месяц', onTap: () => setState(() => month = DateTime(month.year, month.month - 1))),
+              const SizedBox(width: S.md),
+              Text('${monthTitle[0].toUpperCase()}${monthTitle.substring(1)}', style: T.figure),
+              const SizedBox(width: S.md),
+              RoundIconBtn(Icons.chevron_right, tooltip: 'Следующий месяц', onTap: () => setState(() => month = DateTime(month.year, month.month + 1))),
             ]),
-            const SizedBox(height: S.md),
+            const SizedBox(height: S.lg),
             if (currencies.isEmpty)
-              const EmptyState(icon: Icons.account_balance_wallet_outlined, title: 'В этом месяце записей нет', hint: 'Добавляйте доходы и расходы вручную. Банковские интеграции — в планах.'),
-            AdaptiveGrid(minTile: 260, children: [
-              for (final c in currencies)
-                Panel(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Eyebrow('Баланс · $c'),
-                    const SizedBox(height: 8),
-                    Text(_money.format(totals[c]!.$1 - totals[c]!.$2), style: T.metric.copyWith(color: totals[c]!.$1 >= totals[c]!.$2 ? C.aurora : C.flare)),
-                    const SizedBox(height: 6),
-                    Text('Доход ${_money.format(totals[c]!.$1)} · Расход ${_money.format(totals[c]!.$2)}', style: T.small),
-                  ]),
-                ),
-            ]),
-            if (byCat.isNotEmpty) ...[
-              SectionTitle('Расходы по категориям · $main'),
-              Panel(child: DonutChart(values: byCat.values.toList(), labels: byCat.keys.map((k) => expenseCategories[k] ?? k).toList())),
+              const EmptyState(icon: Icons.account_balance_wallet_outlined, title: 'В этом месяце записей нет', hint: 'Добавляйте доходы и расходы вручную. Банковские интеграции — в планах.')
+            else if (w >= 1100 && cats != null)
+              IntrinsicHeight(
+                child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Expanded(flex: 3, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [for (final (i, c) in currencies.indexed) ...[if (i > 0) const SizedBox(height: S.lg), Expanded(child: hero(c, i))]])),
+                  const SizedBox(width: S.lg),
+                  Expanded(flex: 2, child: cats),
+                ]),
+              )
+            else ...[
+              for (final (i, c) in currencies.indexed) Padding(padding: const EdgeInsets.only(bottom: S.lg), child: hero(c, i)),
+              ?cats,
             ],
-            const SectionTitle('Курсы ЦБ Узбекистана'),
+            const SectionTitle('Курсы ЦБ Узбекистана', idx: 'B'),
             const CurrencyPanel(expanded: true),
             if (entries.isNotEmpty) ...[
-              const SectionTitle('Записи'),
+              SectionTitle('Записи', idx: 'C', trailing: Text('${entries.length}', style: T.label)),
               Panel(
-                padding: const EdgeInsets.symmetric(vertical: S.sm),
+                padding: const EdgeInsets.symmetric(horizontal: S.lg, vertical: S.xs),
                 child: Column(children: [
-                  for (final e in entries)
-                    ListTile(
-                      dense: true,
-                      leading: Icon(e['kind'] == 'income' ? Icons.south_west : Icons.north_east, color: e['kind'] == 'income' ? C.aurora : C.flare, size: 18),
-                      title: Text((e['note'] as String).isEmpty ? ((e['kind'] == 'income' ? incomeCategories : expenseCategories)[e['category']] ?? e['category'] as String) : e['note'] as String, style: T.body),
-                      subtitle: Text('${DateFormat('d MMM', 'ru').format(parseDay(e['occurred_on'] as String))} · ${(e['kind'] == 'income' ? incomeCategories : expenseCategories)[e['category']] ?? e['category']}', style: T.small),
-                      trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                        Text('${e['kind'] == 'income' ? '+' : '−'}${_money.format(e['amount'])} ${e['currency']}', style: T.mono.copyWith(color: e['kind'] == 'income' ? C.aurora : C.text)),
-                        IconButton(icon: const Icon(Icons.close, size: 16, color: C.textFaint), onPressed: () => s.db.delete('finance_entries', e['id'] as String)),
-                      ]),
-                    ),
+                  for (final (i, e) in entries.indexed) ...[
+                    if (i > 0) const Hairline(),
+                    _EntryRow(entry: e, onDelete: () => s.db.delete('finance_entries', e['id'] as String)),
+                  ],
                 ]),
               ),
             ],
@@ -121,7 +157,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                 ),
               ]),
               const SizedBox(height: S.md),
-              Wrap(spacing: 6, runSpacing: 6, children: [for (final e in cats.entries) Tag(e.value, selected: cat == e.key, color: kind == 'income' ? C.aurora : C.flare, onTap: () => set(() => cat = e.key))]),
+              Wrap(spacing: 6, runSpacing: 6, children: [for (final e in cats.entries) Tag(e.value, selected: cat == e.key, onTap: () => set(() => cat = e.key))]),
               const SizedBox(height: S.md),
               TextField(controller: note, decoration: const InputDecoration(labelText: 'Комментарий')),
               const SizedBox(height: S.md),
@@ -149,6 +185,39 @@ class _FinanceScreenState extends State<FinanceScreen> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _EntryRow extends StatelessWidget {
+  const _EntryRow({required this.entry, required this.onDelete});
+  final DbRow entry;
+  final VoidCallback onDelete;
+  @override
+  Widget build(BuildContext context) {
+    final e = entry;
+    final income = e['kind'] == 'income';
+    final cat = (income ? incomeCategories : expenseCategories)[e['category']] ?? e['category'] as String;
+    final note = e['note'] as String;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(children: [
+        Container(
+          width: 30,
+          height: 30,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: (income ? C.mint : C.rose).withValues(alpha: 0.12)),
+          child: Icon(income ? Icons.south_west : Icons.north_east, color: income ? C.mint : C.rose, size: 15),
+        ),
+        const SizedBox(width: S.md),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(note.isEmpty ? cat : note, style: T.body, maxLines: 1, overflow: TextOverflow.ellipsis),
+            Text('${DateFormat('d MMM', 'ru').format(parseDay(e['occurred_on'] as String))} · $cat', style: T.small),
+          ]),
+        ),
+        Text('${income ? '+' : '−'}${_money.format(e['amount'])} ${e['currency']}', style: T.label.copyWith(color: income ? C.mint : C.text, letterSpacing: 0.5)),
+        IconButton(tooltip: 'Удалить запись', icon: const Icon(Icons.close, size: 16, color: C.textFaint), onPressed: onDelete),
+      ]),
     );
   }
 }

@@ -44,56 +44,94 @@ class _NotesScreenState extends State<NotesScreen> {
             if (wide) {
               setState(() => selected = id);
             } else {
-              Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => AppScope(services: s, child: Scaffold(appBar: AppBar(backgroundColor: C.void_), body: NoteEditor(id: id)))));
+              Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => AppScope(services: s, child: Scaffold(appBar: AppBar(backgroundColor: C.ground), body: SignalBackground(child: NoteEditor(id: id))))));
             }
           },
         );
-        final header = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Row(children: [
-            Expanded(child: Text('Заметки', style: T.h1)),
-            IconButton(tooltip: graph ? 'Список' : 'Граф связей', onPressed: () => setState(() => graph = !graph), icon: Icon(graph ? Icons.list : Icons.hub_outlined, color: C.textDim)),
-            IconButton(
-              tooltip: 'Новая заметка',
-              onPressed: () {
-                final n = s.ws.createNote(title: 'Новая заметка', folder: folder ?? '');
-                if (wide) {
-                  setState(() => selected = n['id'] as String);
-                } else {
-                  Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => AppScope(services: s, child: Scaffold(appBar: AppBar(backgroundColor: C.void_), body: NoteEditor(id: n['id'] as String)))));
-                }
-              },
-              icon: const Icon(Icons.add, color: C.text),
-            ),
-          ]),
-          const SizedBox(height: S.md),
-          TextField(decoration: const InputDecoration(hintText: 'Поиск по заметкам', prefixIcon: Icon(Icons.search, color: C.textDim)), onChanged: (v) => setState(() => query = v)),
+        void newNote() {
+          final n = s.ws.createNote(title: 'Новая заметка', folder: folder ?? '');
+          if (wide) {
+            setState(() => selected = n['id'] as String);
+          } else {
+            Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => AppScope(services: s, child: Scaffold(appBar: AppBar(backgroundColor: C.ground), body: SignalBackground(child: NoteEditor(id: n['id'] as String))))));
+          }
+        }
+
+        final w = MediaQuery.sizeOf(context).width;
+        final compact = w < BP.compact;
+        final pad = compact ? 18.0 : (w < BP.expanded ? S.xxl : S.page);
+        final filters = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          TextField(decoration: const InputDecoration(hintText: 'Поиск по заметкам', prefixIcon: Icon(Icons.search, color: C.textDim, size: 20)), onChanged: (v) => setState(() => query = v)),
           if (folders.isNotEmpty || tags.isNotEmpty) ...[
-            const SizedBox(height: S.sm),
+            const SizedBox(height: S.md),
             SizedBox(
               height: 34,
               child: ListView(scrollDirection: Axis.horizontal, children: [
-                for (final f in folders) Padding(padding: const EdgeInsets.only(right: 6), child: Tag(f, icon: Icons.folder_outlined, selected: folder == f, color: C.ion, onTap: () => setState(() => folder = folder == f ? null : f))),
-                for (final t in tags) Padding(padding: const EdgeInsets.only(right: 6), child: Tag('#$t', selected: tag == t, color: C.nebula, onTap: () => setState(() => tag = tag == t ? null : t))),
+                for (final f in folders) Padding(padding: const EdgeInsets.only(right: 6), child: Tag(f, icon: Icons.folder_outlined, selected: folder == f, onTap: () => setState(() => folder = folder == f ? null : f))),
+                for (final t in tags) Padding(padding: const EdgeInsets.only(right: 6), child: Tag('#$t', selected: tag == t, onTap: () => setState(() => tag = tag == t ? null : t))),
               ]),
             ),
           ],
           const SizedBox(height: S.md),
         ]);
-        final left = Padding(
-          padding: const EdgeInsets.fromLTRB(S.lg, S.xl, S.lg, 0),
-          child: Column(children: [header, Expanded(child: graph ? _Graph(notes: notes, onSelect: (id) => setState(() => selected = id)) : list)]),
+        final left = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          filters,
+          Expanded(child: graph ? _Graph(notes: notes, onSelect: (id) => setState(() => selected = id)) : list),
+        ]);
+        final heading = Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.end,
+          spacing: S.lg,
+          runSpacing: S.lg,
+          children: [
+            Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+              Eyebrow('Личная база', idx: '06', size: compact ? 9.5 : null),
+              SizedBox(height: compact ? 10 : 14),
+              Text('ЗАМЕТКИ', style: compact ? T.displayM : T.display),
+            ]),
+            Wrap(spacing: S.sm, runSpacing: S.sm, children: [
+              if (compact)
+                RoundIconBtn(graph ? Icons.list : Icons.hub_outlined, tooltip: graph ? 'Список' : 'Граф связей', onTap: () => setState(() => graph = !graph))
+              else
+                Btn(graph ? 'Список' : 'Связи', icon: graph ? Icons.list : Icons.hub_outlined, dense: true, kind: BtnKind.ghost, onPressed: () => setState(() => graph = !graph)),
+              if (compact) RoundIconBtn(Icons.add, tooltip: 'Новая заметка', onTap: newNote) else Btn('Заметка', icon: Icons.add, dense: true, onPressed: newNote),
+            ]),
+          ],
         );
-        if (!wide) return SafeArea(child: Padding(padding: const EdgeInsets.only(bottom: 72), child: left));
         return SafeArea(
-          child: Row(children: [
-            SizedBox(width: graph ? 520 : 360, child: left),
-            const VerticalDivider(width: 1),
-            Expanded(
-              child: selected == null || s.db.get('notes', selected!) == null
-                  ? const EmptyState(icon: Icons.notes, title: 'Выберите заметку', hint: 'Markdown, [[ссылки]] между заметками, теги и папки. Всё хранится локально.')
-                  : NoteEditor(key: ValueKey(selected), id: selected!, onOpen: (id) => setState(() => selected = id)),
+          bottom: false,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(pad, compact ? 20 : 8, pad, w < BP.expanded ? 96 : S.xl),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1180),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  heading,
+                  SizedBox(height: compact ? S.lg : 28),
+                  Expanded(
+                    child: !wide
+                        ? left
+                        : Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                            SizedBox(width: graph ? 520 : 320, child: Panel(padding: const EdgeInsets.all(S.lg), child: left)),
+                            const SizedBox(width: S.lg),
+                            Expanded(
+                              child: Panel(
+                                padding: EdgeInsets.zero,
+                                child: selected == null || s.db.get('notes', selected!) == null
+                                    ? Center(
+                                        child: SingleChildScrollView(
+                                          child: EmptyState(icon: Icons.notes, title: 'Выберите заметку', hint: 'Markdown, [[ссылки]] между заметками, теги и папки. Всё хранится локально.', action: Btn('Новая заметка', icon: Icons.add, dense: true, kind: BtnKind.ghost, onPressed: newNote)),
+                                        ),
+                                      )
+                                    : NoteEditor(key: ValueKey(selected), id: selected!, onOpen: (id) => setState(() => selected = id)),
+                              ),
+                            ),
+                          ]),
+                  ),
+                ]),
+              ),
             ),
-          ]),
+          ),
         );
       },
     );
@@ -114,7 +152,7 @@ class _NoteList extends StatelessWidget {
         final n = notes[i];
         final body = (n['body'] as String).replaceAll(RegExp(r'[#*`>\[\]]'), '').trim();
         return Material(
-          color: n['id'] == selected ? C.surface3 : Colors.transparent,
+          color: n['id'] == selected ? C.raised : Colors.transparent,
           borderRadius: BorderRadius.circular(R.md),
           child: InkWell(
             borderRadius: BorderRadius.circular(R.md),
@@ -123,14 +161,14 @@ class _NoteList extends StatelessWidget {
               padding: const EdgeInsets.all(S.md),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  if (n['pinned'] == 1) const Padding(padding: EdgeInsets.only(right: 6), child: Icon(Icons.push_pin, size: 13, color: C.solar)),
-                  if (n['favorite'] == 1) const Padding(padding: EdgeInsets.only(right: 6), child: Icon(Icons.star, size: 13, color: C.solar)),
+                  if (n['pinned'] == 1) const Padding(padding: EdgeInsets.only(right: 6), child: Icon(Icons.push_pin, size: 13, color: C.ember)),
+                  if (n['favorite'] == 1) const Padding(padding: EdgeInsets.only(right: 6), child: Icon(Icons.star, size: 13, color: C.ember)),
                   Expanded(child: Text(n['title'] as String, style: T.h3, maxLines: 1, overflow: TextOverflow.ellipsis)),
                 ]),
                 if (body.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 3), child: Text(body, style: T.small, maxLines: 2, overflow: TextOverflow.ellipsis)),
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
-                  child: Text('${DateFormat('d MMM', 'ru').format(DateTime.fromMillisecondsSinceEpoch(n['updated_at'] as int))}${(n['folder'] as String).isEmpty ? '' : ' · ${n['folder']}'}', style: T.label.copyWith(letterSpacing: 0.3)),
+                  child: Text('${DateFormat('d MMM', 'ru').format(DateTime.fromMillisecondsSinceEpoch(n['updated_at'] as int))}${(n['folder'] as String).isEmpty ? '' : ' · ${n['folder']}'}'.toUpperCase(), style: T.label.copyWith(fontSize: 9.5)),
                 ),
               ]),
             ),
@@ -201,8 +239,8 @@ class _NoteEditorState extends State<NoteEditor> {
       Row(children: [
         Expanded(child: TextField(controller: title, style: T.h1, onChanged: (_) => _changed(), decoration: const InputDecoration(filled: false, border: InputBorder.none, enabledBorder: InputBorder.none, focusedBorder: InputBorder.none, hintText: 'Название'))),
         IconButton(tooltip: preview ? 'Редактировать' : 'Просмотр', onPressed: () => setState(() => preview = !preview), icon: Icon(preview ? Icons.edit_outlined : Icons.visibility_outlined, color: C.textDim)),
-        IconButton(tooltip: 'Закрепить', onPressed: () => setState(() => note = s.ws.saveNote(widget.id, pinned: note['pinned'] != 1)!), icon: Icon(note['pinned'] == 1 ? Icons.push_pin : Icons.push_pin_outlined, color: note['pinned'] == 1 ? C.solar : C.textDim)),
-        IconButton(tooltip: 'Избранное', onPressed: () => setState(() => note = s.ws.saveNote(widget.id, favorite: note['favorite'] != 1)!), icon: Icon(note['favorite'] == 1 ? Icons.star : Icons.star_outline, color: note['favorite'] == 1 ? C.solar : C.textDim)),
+        IconButton(tooltip: 'Закрепить', onPressed: () => setState(() => note = s.ws.saveNote(widget.id, pinned: note['pinned'] != 1)!), icon: Icon(note['pinned'] == 1 ? Icons.push_pin : Icons.push_pin_outlined, color: note['pinned'] == 1 ? C.ember : C.textDim)),
+        IconButton(tooltip: 'Избранное', onPressed: () => setState(() => note = s.ws.saveNote(widget.id, favorite: note['favorite'] != 1)!), icon: Icon(note['favorite'] == 1 ? Icons.star : Icons.star_outline, color: note['favorite'] == 1 ? C.ember : C.textDim)),
         PopupMenuButton<String>(
           icon: const Icon(Icons.more_horiz, color: C.textDim),
           onSelected: (v) async {

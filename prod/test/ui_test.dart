@@ -134,7 +134,7 @@ void main() {
 
     testWidgets('quick-add task from dashboard and complete it', (tester) async {
       final s = await boot(tester, Section.home);
-      await tester.enterText(find.widgetWithText(TextField, '+ Задача на сегодня'), 'Новая из виджета');
+      await tester.enterText(find.widgetWithText(TextField, 'Задача на сегодня'), 'Новая из виджета');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pump(const Duration(milliseconds: 300));
       final row = s.db.query('tasks', where: 'title = ?', args: ['Новая из виджета']).single;
@@ -160,6 +160,36 @@ void main() {
       expect(layout.any((m) => (m as Map)['t'] == 'focus'), isFalse);
       await tester.tap(find.text('Готово'));
       await tester.pump(const Duration(milliseconds: 300));
+      await done(tester, s);
+    });
+
+    testWidgets('project detail opens inline; tapping the section again returns to the list', (tester) async {
+      final s = await boot(tester, Section.goals);
+      await tester.tap(find.text('Мобильное приложение').first);
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.text('МОБИЛЬНОЕ ПРИЛОЖЕНИЕ'), findsOneWidget, reason: 'detail heading');
+      await tester.tap(find.text('Цели и проекты').first);
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.text('МОБИЛЬНОЕ ПРИЛОЖЕНИЕ'), findsNothing);
+      expect(find.text('Выпустить PROD 1.0'), findsWidgets);
+      await done(tester, s);
+    });
+
+    testWidgets('long task lists render in pages', (tester) async {
+      final s = await boot(tester, Section.tasks);
+      for (var i = 0; i < 130; i++) {
+        s.ws.createTask(title: 'Пакет $i', dueDate: dayKey(DateTime.now()));
+      }
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(TaskTile), findsNWidgets(100));
+      final more = find.textContaining('Показать ещё');
+      expect(more, findsOneWidget);
+      await tester.ensureVisible(more);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(more);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(TaskTile), findsNWidgets(130 + 6));
+      expect(find.textContaining('Показать ещё'), findsNothing);
       await done(tester, s);
     });
 

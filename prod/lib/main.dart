@@ -1,5 +1,7 @@
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter/foundation.dart' show LicenseRegistry, LicenseEntryWithLineBreaks;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import 'app/services.dart';
@@ -10,6 +12,12 @@ import 'design/tokens.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Fonts ship under SIL OFL 1.1; their licences appear in «Лицензии».
+  LicenseRegistry.addLicense(() async* {
+    for (final (name, file) in const [('Unbounded', 'OFL-Unbounded'), ('Onest', 'OFL-Onest'), ('JetBrains Mono', 'OFL-JetBrainsMono')]) {
+      yield LicenseEntryWithLineBreaks([name], await rootBundle.loadString('assets/fonts/$file.txt'));
+    }
+  });
   Intl.defaultLocale = 'ru';
   await initializeDateFormatting('ru');
   Services? services;
@@ -50,7 +58,7 @@ class _Fatal extends StatelessWidget {
   final Object? error;
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: SpaceBackground(
+        body: SignalBackground(
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 520),

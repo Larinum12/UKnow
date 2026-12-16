@@ -9,18 +9,27 @@ import 'tokens.dart';
 /// language stays consistent across platforms. Data comes from the local
 /// analytics engine; charts never invent values.
 
+/// SIGNAL bar chart: each bar is a column of LED segments. The highlighted
+/// bar (usually today) is lit in [color] with a glow, the rest in soft white.
 class BarSeriesChart extends StatelessWidget {
-  const BarSeriesChart({super.key, required this.labels, required this.values, this.color = C.ion, this.height = 160, this.format, this.highlightLast = true});
+  const BarSeriesChart({super.key, required this.labels, required this.values, this.color = C.ice, this.height = 160, this.format, this.highlightLast = true, this.highlight});
   final List<String> labels;
   final List<double> values;
   final Color color;
   final double height;
   final String Function(double)? format;
   final bool highlightLast;
+  /// Explicit index to highlight; overrides [highlightLast].
+  final int? highlight;
 
   @override
   Widget build(BuildContext context) {
     final maxV = values.fold<double>(0, math.max);
+    final hi = highlight ?? (highlightLast ? values.length - 1 : -1);
+    final dense = values.length > 16;
+    final filled = labels.where((l) => l.isNotEmpty).length;
+    final step = filled <= 10 ? 1 : (values.length / 6).ceil();
+    bool showLabel(int i) => labels[i].isNotEmpty && (!dense || i % step == 0 || i == values.length - 1);
     return SizedBox(
       height: height,
       child: TweenAnimationBuilder<double>(
@@ -33,30 +42,24 @@ class BarSeriesChart extends StatelessWidget {
               child: Tooltip(
                 message: '${labels[i]}: ${format?.call(values[i]) ?? values[i].toStringAsFixed(0)}',
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  padding: EdgeInsets.symmetric(horizontal: dense ? 1 : 4),
                   child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
                     Expanded(
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: FractionallySizedBox(
-                          heightFactor: maxV == 0 ? 0.02 : math.max(0.02, values[i] / maxV * t),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(5),
-                              gradient: LinearGradient(
-                                begin: Alignment.bottomCenter,
-                                end: Alignment.topCenter,
-                                colors: (highlightLast && i == values.length - 1)
-                                    ? [color.withValues(alpha: 0.55), color]
-                                    : [color.withValues(alpha: 0.18), color.withValues(alpha: 0.45)],
-                              ),
-                            ),
-                          ),
+                      child: CustomPaint(
+                        size: Size.infinite,
+                        painter: _LedColumn(
+                          fraction: maxV == 0 ? 0 : values[i] / maxV * t,
+                          lit: i == hi ? color : C.textSoft.withValues(alpha: 0.62),
+                          glow: i == hi,
+                          seg: dense ? 4 : 6,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    Text(labels[i], style: T.label.copyWith(letterSpacing: 0.2, fontSize: 10), maxLines: 1, overflow: TextOverflow.clip),
+                    if (showLabel(i)) ...[
+                      const SizedBox(height: 8),
+                      Text(labels[i].toUpperCase(), style: T.label.copyWith(fontSize: 9.5, letterSpacing: 0.8, color: i == hi ? C.text : C.textDim), maxLines: 1, overflow: TextOverflow.visible, softWrap: false),
+                    ] else
+                      const SizedBox(height: 8 + 12),
                   ]),
                 ),
               ),
@@ -65,6 +68,40 @@ class BarSeriesChart extends StatelessWidget {
       ),
     );
   }
+}
+
+class _LedColumn extends CustomPainter {
+  _LedColumn({required this.fraction, required this.lit, required this.glow, required this.seg});
+  final double fraction;
+  final Color lit;
+  final bool glow;
+  final double seg;
+  @override
+  void paint(Canvas canvas, Size size) {
+    const gap = 3.0;
+    final n = math.max(1, ((size.height + gap) / (seg + gap)).floor());
+    final on = fraction <= 0 ? 0 : math.max(1, (fraction * n).round());
+    final w = math.min(size.width, 22.0);
+    final x = (size.width - w) / 2;
+    final off = Paint()..color = const Color(0x0FFFFFFF);
+    final p = Paint()..color = lit;
+    final g = Paint()
+      ..color = lit.withValues(alpha: 0.55)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5);
+    for (var k = 0; k < n; k++) {
+      final y = size.height - (k + 1) * seg - k * gap;
+      final r = RRect.fromRectAndRadius(Rect.fromLTWH(x, y, w, seg), const Radius.circular(1.5));
+      if (k < on) {
+        if (glow) canvas.drawRRect(r, g);
+        canvas.drawRRect(r, p);
+      } else {
+        canvas.drawRRect(r, off);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_LedColumn o) => o.fraction != fraction || o.lit != lit || o.glow != glow || o.seg != seg;
 }
 
 class LineChart extends StatelessWidget {
@@ -181,8 +218,8 @@ class _DonutPainter extends CustomPainter {
     final r = (Offset.zero & size).deflate(10);
     canvas.drawArc(r, 0, math.pi * 2, false, Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 14
-      ..color = C.surface3);
+      ..strokeWidth = 4
+      ..color = C.lineStrong);
     if (total == 0) return;
     var start = -math.pi / 2;
     for (var i = 0; i < values.length; i++) {
@@ -190,7 +227,7 @@ class _DonutPainter extends CustomPainter {
       if (sweep > 0.02) {
         canvas.drawArc(r, start + 0.02, sweep - 0.04, false, Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 14
+          ..strokeWidth = 4
           ..strokeCap = StrokeCap.butt
           ..color = colors[i % colors.length]);
       }

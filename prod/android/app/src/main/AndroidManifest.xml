@@ -1,5 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <!-- Network: Product AI (only on your request) and CBU exchange rates. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- PROD Focus: per-app screen time (user grants in Settings → Usage access). -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
     <!-- Focus guard service shown as an ongoing notification during a session. -->

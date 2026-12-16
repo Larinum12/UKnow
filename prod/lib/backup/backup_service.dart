@@ -67,7 +67,7 @@ class ImportResult {
 }
 
 class BackupService {
-  BackupService(this.db, {this.appVersion = '0.1.0'});
+  BackupService(this.db, {this.appVersion = '1.0.0'});
   final Db db;
   final String appVersion;
 

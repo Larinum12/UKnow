@@ -1,7 +1,7 @@
 name: prod
 description: "PROD — local-first productivity ecosystem with Focus and the Product AI agent."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.14.3
@@ -28,11 +28,25 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  integration_test:
+    sdk: flutter
   flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/fonts/OFL-Unbounded.txt
+    - assets/fonts/OFL-Onest.txt
+    - assets/fonts/OFL-JetBrainsMono.txt
   fonts:
+    - family: Unbounded
+      fonts:
+        - asset: assets/fonts/Unbounded-300.ttf
+          weight: 300
+        - asset: assets/fonts/Unbounded-400.ttf
+          weight: 400
+        - asset: assets/fonts/Unbounded-500.ttf
+          weight: 500
     - family: Onest
       fonts:
         - asset: assets/fonts/Onest.ttf

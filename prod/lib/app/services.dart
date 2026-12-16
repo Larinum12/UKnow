@@ -21,7 +21,7 @@ import '../domain/workspace.dart';
 import '../platform/focus_platform.dart';
 import '../platform/notifier.dart';
 
-const appVersion = '0.1.0';
+const appVersion = '1.0.0';
 
 /// Secrets live in the OS keystore (Android Keystore, iOS Keychain,
 /// Windows Credential Manager/DPAPI). Never in the database or backups.
