@@ -128,13 +128,10 @@ class Services {
     final dataDir = p.join(support.path, 'PROD');
     Directory(p.join(dataDir, 'Database')).createSync(recursive: true);
 
-    SecretStore secrets = OsSecretStore();
-    try {
-      await secrets.read('probe');
-    } catch (e) {
-      if (!Platform.isLinux) rethrow; // never silently weaken key storage on shipping platforms
-      secrets = FileSecretStore(dataDir);
-    }
+    // Linux is a development-only target: libsecret aborts the process (native
+    // exception, not catchable from Dart) when no keyring daemon runs, so dev
+    // builds use a 0600 file. Shipping platforms always use the OS keystore.
+    final SecretStore secrets = Platform.isLinux ? FileSecretStore(dataDir) : OsSecretStore();
 
     var deviceId = await secrets.read('device.id');
     if (deviceId == null) {

@@ -22,6 +22,8 @@ class Notifier {
   Future<void> init() async {
     if (kIsWeb || !(Platform.isAndroid || Platform.isIOS || Platform.isWindows || Platform.isMacOS || Platform.isLinux)) return;
     tzdata.initializeTimeZones();
+    // Linux (dev target): without a session bus the plugin raises an uncaught async error.
+    if (Platform.isLinux && (Platform.environment['DBUS_SESSION_BUS_ADDRESS'] ?? '').isEmpty) return;
     try {
       _ready = await _p.initialize(
             settings: const InitializationSettings(
