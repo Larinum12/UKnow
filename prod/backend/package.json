@@ -1,0 +1,12 @@
+{
+  "name": "prod-ai-proxy",
+  "private": true,
+  "type": "module",
+  "description": "PROD AI proxy: keeps the LLM provider key server-side, meters usage per installation.",
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "token": "node src/issue-token.ts",
+    "deploy": "npx wrangler deploy"
+  },
+  "engines": { "node": ">=22.18" }
+}

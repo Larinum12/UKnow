@@ -1,0 +1,16 @@
+name = "prod-ai-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Create once:  npx wrangler kv namespace create PROD_KV   → paste the id below.
+[[kv_namespaces]]
+binding = "PROD_KV"
+id = "REPLACE_WITH_YOUR_KV_ID"
+
+[vars]
+UPSTREAM_URL = "https://api.deepseek.com"
+ALLOWED_MODELS = "deepseek-v4-flash"
+DEFAULT_MONTHLY_TOKENS = "3000000"
+RATE_PER_MINUTE = "20"
+
+# Secret (never commit):  npx wrangler secret put DEEPSEEK_API_KEY
