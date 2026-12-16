@@ -16,7 +16,8 @@
 flutter pub get
 flutter analyze
 flutter test                                   # 79 тестов: данные, агент, UI, нагрузка
-xvfb-run -a flutter test integration_test -d linux   # сквозной тест реального приложения
+xvfb-run -a flutter test integration_test/app_test.dart -d linux       # сквозной тест реального приложения
+xvfb-run -a flutter test integration_test/restart_test.dart -d linux   # повторный запуск: данные на месте
 flutter run -d windows                         # или android / ios
 ```
 Нужен Flutter 3.50.3. Шифрование базы подключается автоматически: build hook пакета `sqlite3` берёт SQLite3MultipleCiphers.
