@@ -54,3 +54,4 @@ app.*.map.json
 /releases/**/*.zip
 /releases/**/*.ipa
 /releases/**/*.bundle
+/releases/*.zip
