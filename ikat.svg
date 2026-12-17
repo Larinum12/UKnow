@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="64" viewBox="0 0 1440 64">
+  <defs>
+    <pattern id="m" width="96" height="64" patternUnits="userSpaceOnUse">
+      <rect width="96" height="64" fill="#0C1636"/>
+      <polygon points="48,-6 82,32 48,70 14,32" fill="#C9A54A"/>
+      <polygon points="48,6 70,32 48,58 26,32" fill="#B8502F"/>
+      <polygon points="48,17 60,32 48,47 36,32" fill="#EFE6D4"/>
+      <polygon points="48,25 54,32 48,39 42,32" fill="#0C1636"/>
+      <polygon points="0,-10 16,10 0,30 -16,10" fill="#25ACA6"/>
+      <polygon points="96,-10 112,10 96,30 80,10" fill="#25ACA6"/>
+      <polygon points="0,34 16,54 0,74 -16,54" fill="#25ACA6"/>
+      <polygon points="96,34 112,54 96,74 80,54" fill="#25ACA6"/>
+      <rect x="0" y="0" width="3" height="64" fill="#EFE6D4" opacity=".55"/>
+      <rect x="93" y="0" width="3" height="64" fill="#EFE6D4" opacity=".55"/>
+    </pattern>
+    <pattern id="t" width="3" height="64" patternUnits="userSpaceOnUse">
+      <rect width="1" height="64" fill="#000" opacity=".16"/>
+    </pattern>
+    <filter id="f" x="-2%" y="0" width="104%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.55" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="A"/>
+    </filter>
+  </defs>
+  <g filter="url(#f)"><rect x="-30" y="-8" width="1500" height="80" fill="url(#m)"/></g>
+  <rect width="1440" height="64" fill="url(#t)"/>
+</svg>
