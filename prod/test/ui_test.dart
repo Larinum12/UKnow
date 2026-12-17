@@ -21,6 +21,19 @@ Future<void> _font(String family, String path) async {
   await l.load();
 }
 
+/// The Material icon font ships inside the Flutter SDK; its location differs
+/// between machines (local SDK, CI runner), so it is looked up, not hardcoded.
+String? _materialIconsPath() {
+  const rel = 'bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
+  final tester = File(Platform.resolvedExecutable); // <root>/bin/cache/artifacts/engine/<platform>/flutter_tester
+  final roots = [?Platform.environment['FLUTTER_ROOT'], tester.parent.parent.parent.parent.parent.parent.path];
+  for (final root in roots) {
+    final f = File('$root/$rel');
+    if (f.existsSync()) return f.path;
+  }
+  return null;
+}
+
 Services _services(Directory dir) {
   final db = Db.open(null, deviceId: 'test-device');
   final s = Services(db: db, secrets: MemorySecretStore(), dataDir: dir.path, platform: NoopFocusPlatform('test'), notifier: Notifier());
@@ -72,7 +85,8 @@ void main() {
     Intl.defaultLocale = 'ru';
     await _font('Onest', 'assets/fonts/Onest.ttf');
     await _font('JetBrainsMono', 'assets/fonts/JetBrainsMono.ttf');
-    await _font('MaterialIcons', '/opt/sdk/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+    final icons = _materialIconsPath();
+    if (icons != null) await _font('MaterialIcons', icons);
   });
 
   const sizes = {'phone': Size(390, 844), 'tablet': Size(820, 1180), 'desktop': Size(1440, 900)};
