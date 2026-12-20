@@ -3,36 +3,87 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Uknow — знать больше, создавать своё</title>
-  <meta name="description" content="Uknow — образовательная экосистема из Узбекистана: ИИ, программирование, немецкий и английский, математика, тренировки. Очно в Узбекистане, онлайн по всему СНГ." />
+  <title>Uknow: знать больше, создавать своё</title>
+  <meta name="description" content="Образовательная экосистема из Узбекистана: ИИ, программирование, немецкий, английский, математика и тренировки. Очно в Узбекистане, онлайн по всему СНГ." />
+  <link rel="canonical" href="https://uknow-sooty.vercel.app/" />
   <meta name="theme-color" content="#03050d" />
+  <meta name="color-scheme" content="dark" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Uknow — знать больше, создавать своё" />
-  <meta property="og:description" content="Образовательная экосистема из Узбекистана. Начинаем с ИИ." />
+  <meta property="og:site_name" content="Uknow" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:locale:alternate" content="uz_UZ" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://uknow-sooty.vercel.app/" />
+  <meta property="og:title" content="Uknow: знать больше, создавать своё" />
+  <meta property="og:description" content="Образовательная экосистема из Узбекистана. Начинаем с ИИ: канал Uknow AI уже работает." />
   <meta property="og:image" content="https://uknow-sooty.vercel.app/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Uknow: мраморный бюст философа в чапане из адраса на фоне ночного неба" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="favicon.png" type="image/png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="hero-cut.webp" media="(min-width: 760px)" />
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="preload" href="f-unbounded-cyr.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="f-unbounded.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="f-cormorant-i-cyr.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="f-manrope-cyr.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="hero-cut-640.avif" type="image/avif" media="(max-width: 759px)" fetchpriority="high" crossorigin="anonymous" />
+  <link rel="preload" as="image" href="hero-cut.avif" type="image/avif" media="(min-width: 760px)" fetchpriority="high" crossorigin="anonymous" />
   <link rel="stylesheet" href="styles.css" />
   <script>document.documentElement.classList.add("js");</script>
   <script src="bg.js" defer></script>
   <script src="app.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "@id": "https://uknow-sooty.vercel.app/#org",
+        "name": "Uknow",
+        "url": "https://uknow-sooty.vercel.app/",
+        "logo": "https://uknow-sooty.vercel.app/icon-512.png",
+        "image": "https://uknow-sooty.vercel.app/og.jpg",
+        "description": "Образовательная экосистема из Узбекистана: ИИ, программирование, языки, математика, тренировки.",
+        "slogan": "Знать больше. Думать глубже. Создавать своё.",
+        "areaServed": ["Узбекистан", "Центральная Азия", "СНГ"],
+        "sameAs": ["https://t.me/Uknow_AI"],
+        "founder": { "@type": "Person", "name": "Тимур Исмаилов", "alternateName": "Timur Ismailov" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://uknow-sooty.vercel.app/#site",
+        "url": "https://uknow-sooty.vercel.app/",
+        "name": "Uknow",
+        "inLanguage": ["ru", "uz", "en"],
+        "publisher": { "@id": "https://uknow-sooty.vercel.app/#org" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Когда стартуют направления?", "acceptedAnswer": { "@type": "Answer", "text": "Uknow AI уже работает в формате Telegram-канала. Остальные направления в разработке. Даты объявим, когда программы будут готовы." } },
+          { "@type": "Question", "name": "Это онлайн или очно?", "acceptedAnswer": { "@type": "Answer", "text": "И так, и так. Очно в Узбекистане, там, где проходят живые занятия. Онлайн по всему СНГ, включая Узбекистан, из любого города." } },
+          { "@type": "Question", "name": "Для кого Uknow?", "acceptedAnswer": { "@type": "Answer", "text": "Для школьников, студентов и взрослых, которым знания нужны для дела: для учёбы, работы или своего проекта. Начать можно с любого уровня." } },
+          { "@type": "Question", "name": "Я совсем новичок. Мне подойдёт?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Траектория строится от твоего уровня: от первых шагов до задач для тех, кто уже уверенно работает." } },
+          { "@type": "Question", "name": "Сколько это стоит?", "acceptedAnswer": { "@type": "Answer", "text": "Канал Uknow AI бесплатный. Цены на программы появятся вместе с самими программами." } },
+          { "@type": "Question", "name": "Как узнать о запуске первым?", "acceptedAnswer": { "@type": "Answer", "text": "Подписаться на @Uknow_AI в Telegram. Новости обо всех направлениях появятся там." } }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <a class="skip" href="#main" data-i18n="skip">Перейти к содержанию</a>
+  <a class="skip" href="#main" data-i18n="skip">Перейти к содержанию</a>
   <div class="nebula" aria-hidden="true"></div>
   <canvas class="sky" aria-hidden="true"></canvas>
   <div class="progress" aria-hidden="true"><span></span></div>
   <div class="glow" aria-hidden="true"></div>
 
   <header class="header" id="header">
-    <a class="logo" href="#top" aria-label="Uknow — на главную"><span class="logo__u">U</span>know<span class="logo__dot"></span></a>
+    <a class="logo" href="#top" aria-label="Uknow, на главную" data-i18n-aria="aria_home"><span class="logo__u">U</span>know<span class="logo__dot"></span></a>
     <nav class="nav" aria-label="Основная навигация">
       <a href="#idea" data-i18n="nav_idea">Идея</a>
       <a href="#ai">AI</a>
@@ -41,13 +92,13 @@
       <a href="#founder" data-i18n="nav_founder">Основатель</a>
     </nav>
     <div class="header__end">
-      <div class="lang" role="group" aria-label="Язык">
-        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
-        <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <div class="lang" role="group" aria-label="Язык" data-i18n-aria="aria_lang">
+        <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
+        <button type="button" data-lang="uz" lang="uz" aria-label="O‘zbekcha" aria-pressed="false">UZ</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
       </div>
-      <a class="btn btn--gold btn--sm header__cta" href="https://t.me/Uknow_AI" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span></span><span></span></button>
+      <a class="btn btn--ghost btn--sm header__cta" href="https://t.me/Uknow_AI" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню" data-i18n-aria="aria_menu"><span></span><span></span></button>
     </div>
   </header>
 
@@ -59,7 +110,10 @@
       <a href="#strategy"><i>IV</i><span data-i18n="nav_strategy">Стратегия</span></a>
       <a href="#founder"><i>V</i><span data-i18n="nav_founder">Основатель</span></a>
     </nav>
-    <a class="btn btn--gold" href="https://t.me/Uknow_AI" target="_blank" rel="noopener">@Uknow_AI <span aria-hidden="true">↗</span></a>
+    <div class="menu__foot">
+      <p class="label" data-i18n="menu_note">Канал Uknow AI уже работает</p>
+      <a class="btn btn--gold" href="https://t.me/Uknow_AI" target="_blank" rel="noopener">@Uknow_AI <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 
   <main id="main">
@@ -71,36 +125,38 @@
       </div>
       <figure class="hero__img">
         <picture>
+          <source media="(max-width: 759px)" type="image/avif" srcset="hero-cut-640.avif" />
           <source media="(max-width: 759px)" srcset="hero-cut-640.webp" />
-          <img src="hero-cut.webp" width="1024" height="1535" alt="Мраморный бюст философа в узбекском чапане из адраса и тюбетейке" fetchpriority="high" />
+          <source type="image/avif" srcset="hero-cut.avif" />
+          <img src="hero-cut.webp" width="1024" height="1535" alt="Мраморный бюст философа в узбекском чапане из адраса и тюбетейке" data-i18n-alt="alt_hero" fetchpriority="high" crossorigin="anonymous" />
         </picture>
         <span class="hero__scan" aria-hidden="true"></span>
         <span class="tick tick--tl"></span><span class="tick tick--tr"></span>
       </figure>
       <div class="hud hud--hero" aria-hidden="true">
-        <span class="hud__a">40.38° N · 71.78° E</span>
-        <span class="hud__b">FIG. I — PHILOSOPHER / ADRAS / MARBLE</span>
+        <span class="hud__a">40.38° N · 71.78° E</span>
+        <span class="hud__b">FIG. I · PHILOSOPHER / ADRAS / MARBLE</span>
         <span class="hud__c">SCAN ▮▮▮▮▮▯ 86%</span>
       </div>
 
-      <div class="hero__content">
-        <p class="eyebrow reveal" data-i18n="hero_eyebrow">Образовательная экосистема · Узбекистан → Центральная Азия</p>
+      <div class="hero__content" data-calm>
+        <p class="eyebrow" data-i18n="hero_eyebrow">Образовательная экосистема · Узбекистан → Центральная Азия</p>
         <h1 class="hero__title">
           <span class="line"><span data-i18n="hero_l1">Знать больше.</span></span>
           <span class="line"><span data-i18n="hero_l2">Думать глубже.</span></span>
           <span class="line line--gold"><em data-i18n="hero_l3">Создавать своё.</em></span>
         </h1>
-        <p class="hero__lead reveal" data-i18n="hero_lead">ИИ, код, языки, математика и тело — в одной системе, которая подстраивается под тебя. Очно в Узбекистане, онлайн по всему СНГ.</p>
-        <div class="hero__actions reveal">
-          <a class="btn btn--gold" href="#directions"><span data-i18n="hero_cta1">Смотреть направления</span> <span aria-hidden="true">↓</span></a>
-          <a class="btn btn--ghost" href="https://t.me/Uknow_AI" target="_blank" rel="noopener"><span data-i18n="hero_cta2">Канал Uknow AI</span> <span aria-hidden="true">↗</span></a>
+        <p class="hero__lead" data-i18n="hero_lead">ИИ, код, языки, математика и тело в одной системе, которая подстраивается под тебя. Канал Uknow AI уже работает, остальные направления в разработке.</p>
+        <div class="hero__actions">
+          <a class="btn btn--gold" href="https://t.me/Uknow_AI" target="_blank" rel="noopener"><span data-i18n="hero_cta2">Канал Uknow AI</span> <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost" href="#directions"><span data-i18n="hero_cta1">Смотреть направления</span> <span aria-hidden="true">↓</span></a>
         </div>
       </div>
 
-      <ul class="hero__facts">
-        <li><span>01</span><b data-i18n="fact1_t">Очно</b><i data-i18n="fact1_d">в Узбекистане</i></li>
-        <li><span>02</span><b data-i18n="fact2_t">Онлайн</b><i data-i18n="fact2_d">по всему СНГ</i></li>
-        <li><span>03</span><b data-i18n="fact3_t">Траектория</b><i data-i18n="fact3_d">под тебя</i></li>
+      <ul class="hero__facts" data-calm>
+        <li><span>01</span><b data-i18n="fact1_t">Очно</b><i data-i18n="fact1_d">в Узбекистане</i></li>
+        <li><span>02</span><b data-i18n="fact2_t">Онлайн</b><i data-i18n="fact2_d">по всему СНГ</i></li>
+        <li><span>03</span><b data-i18n="fact3_t">Траектория</b><i data-i18n="fact3_d">под тебя</i></li>
       </ul>
     </section>
 
@@ -119,34 +175,37 @@
     <!-- IDEA -->
     <section class="idea section" id="idea">
       <div class="wrap idea__grid">
-        <div class="idea__copy">
+        <div class="idea__copy" data-calm>
           <p class="eyebrow reveal"><span class="num">I</span> <span data-i18n="idea_eyebrow">Идея</span></p>
-          <h2 class="idea__title reveal"><span class="idea__u">U</span><span data-i18n="idea_title"> — это <em>ты.</em></span></h2>
-          <p class="big reveal" data-i18n="idea_p1">Название начинается не с курса и не с платформы. Оно начинается с человека, который учится.</p>
-          <p class="reveal" data-i18n="idea_p2">Здесь не копят сертификаты ради галочки. Знания нужны, чтобы делать своё: сайт, бота, исследование, карьеру, привычку, которая держится годами. Поэтому меньше лекций «про всё» и больше практики, после которой что-то работает.</p>
+          <h2 class="idea__title reveal"><span class="idea__u">U</span><span data-i18n="idea_title">значит <em>ты.</em></span></h2>
+          <p class="big reveal" data-i18n="idea_p1">Первая буква названия про тебя, про человека, который учится. Всё остальное строится вокруг него.</p>
+          <p class="reveal" data-i18n="idea_p2">Здесь не копят сертификаты ради галочки. Знания нужны, чтобы делать своё: сайт, бота, исследование, карьеру, привычку, которая держится годами. Поэтому меньше лекций «про всё» и больше практики, после которой что-то работает.</p>
         </div>
         <figure class="frame idea__img reveal">
           <span class="tick tick--tl"></span><span class="tick tick--tr"></span><span class="tick tick--bl"></span><span class="tick tick--br"></span>
-          <img src="idea.webp" width="800" height="1200" loading="lazy" alt="Мраморный бюст в адрасе, трещины которого залиты золотом, а сквозь них светится узор икат" />
-          <figcaption class="label"><b>FIG. II</b> <span data-i18n="idea_fig">Кинцуги: трещины, залитые золотом. Ошибки — тоже опыт.</span></figcaption>
+          <picture>
+            <source type="image/avif" srcset="idea.avif" />
+            <img src="idea.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Мраморный бюст в адрасе, трещины которого залиты золотом, а сквозь них светится узор икат" data-i18n-alt="alt_idea" />
+          </picture>
+          <figcaption class="label" data-calm><b>FIG. II</b> <span data-i18n="idea_fig">Кинцуги: трещины, залитые золотом. Ошибки тоже опыт.</span></figcaption>
         </figure>
       </div>
       <div class="wrap">
         <ol class="pillars">
-          <li class="reveal">
+          <li class="reveal" data-calm>
             <span class="pillars__n">I</span>
             <h3 data-i18n="p1_t">Практика раньше теории</h3>
-            <p data-i18n="p1_d">Теория нужна. Но понимание приходит, когда делаешь руками и ошибаешься на настоящей задаче.</p>
+            <p data-i18n="p1_d">Теория нужна. Но понимание приходит, когда делаешь руками и ошибаешься на настоящей задаче.</p>
           </li>
-          <li class="reveal">
+          <li class="reveal" data-calm>
             <span class="pillars__n">II</span>
             <h3 data-i18n="p2_t">Твоя траектория</h3>
-            <p data-i18n="p2_d">Темп, сложность и содержание подстраиваются под тебя. Новичок и тот, кто уже умеет, не должны идти по одной программе.</p>
+            <p data-i18n="p2_d">Темп, сложность и содержание подстраиваются под тебя. Новичок и тот, кто уже умеет, не должны идти по одной программе.</p>
           </li>
-          <li class="reveal">
+          <li class="reveal" data-calm>
             <span class="pillars__n">III</span>
-            <h3 data-i18n="p3_t">Создавать, а не потреблять</h3>
-            <p data-i18n="p3_d">Цель — не досмотреть урок до конца. Цель — сделать вещь, которую можно показать, запустить или продать.</p>
+            <h3 data-i18n="p3_t">Результат на руках</h3>
+            <p data-i18n="p3_d">Урок закончен, когда готова вещь, которую можно показать, запустить или продать.</p>
           </li>
         </ol>
       </div>
@@ -157,29 +216,72 @@
       <div class="wrap ai__grid">
         <figure class="frame ai__img reveal">
           <span class="tick tick--tl"></span><span class="tick tick--tr"></span><span class="tick tick--bl"></span><span class="tick tick--br"></span>
-          <img src="ai.webp" width="1254" height="1254" loading="lazy" alt="Мраморная рука с шёлковой лентой-икат над светящимся микрочипом с геометрическим узором" />
-          <figcaption class="label"><b>FIG. III</b> <span data-i18n="ai_fig">Рука и чип · новый инструмент</span></figcaption>
+          <picture>
+            <source type="image/avif" srcset="ai.avif" />
+            <img src="ai.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Мраморная рука с шёлковой лентой-икат над светящимся микрочипом с геометрическим узором" data-i18n-alt="alt_ai" />
+          </picture>
+          <figcaption class="label" data-calm><b>FIG. III</b> <span data-i18n="ai_fig">Рука и чип · новый инструмент</span></figcaption>
           <div class="term" aria-hidden="true">
-            <div class="term__bar"><i></i><i></i><i></i><span>uknow.ai — session</span></div>
+            <div class="term__bar"><i></i><i></i><i></i><span>uknow.ai · session</span></div>
             <pre class="term__body"><code id="term"></code><span class="term__caret">▍</span></pre>
           </div>
         </figure>
 
-        <div class="ai__body">
+        <div class="ai__body" data-calm>
           <p class="eyebrow reveal"><span class="num">II</span> <span data-i18n="ai_eyebrow">Флагман</span> <span class="status status--live" data-i18n="status_live">Уже работает</span></p>
           <h2 class="title reveal">Uknow <em>AI</em></h2>
-          <p class="lead reveal" data-i18n="ai_lead">ИИ — это не очередная тема для изучения. Это новый рабочий инструмент. Важно понимать, что он умеет, правильно ставить ему задачи и собирать с его помощью настоящие решения.</p>
+          <p class="lead reveal" data-i18n="ai_lead">ИИ стал рабочим инструментом, как <span class="nw">когда-то</span> компьютер. Здесь учатся понимать, что он умеет, ставить ему задачи и собирать с его помощью настоящие решения.</p>
 
           <ol class="ladder">
-            <li class="reveal"><span>01</span><div><h3 data-i18n="l1_t">Персонализация</h3><p data-i18n="l1_d">Настроить нейросеть под свои задачи, стиль и контекст, чтобы она стала помощником, а не поисковиком.</p></div></li>
-            <li class="reveal"><span>02</span><div><h3 data-i18n="l2_t">Постановка задач</h3><p data-i18n="l2_d">Формулировать так, чтобы получать результат, а не общие слова. Промпт — это навык.</p></div></li>
+            <li class="reveal"><span>01</span><div><h3 data-i18n="l1_t">Персонализация</h3><p data-i18n="l1_d">Настроить нейросеть под свои задачи, стиль и контекст, чтобы она стала твоим помощником.</p></div></li>
+            <li class="reveal"><span>02</span><div><h3 data-i18n="l2_t">Постановка задач</h3><p data-i18n="l2_d">Формулировать так, чтобы получать результат вместо общих слов. Писать промпты тоже навык.</p></div></li>
             <li class="reveal"><span>03</span><div><h3 data-i18n="l3_t">Автоматизация</h3><p data-i18n="l3_d">Сайты, боты, рабочие процессы. Рутину делает модель, человек управляет.</p></div></li>
-            <li class="reveal"><span>04</span><div><h3 data-i18n="l4_t">Уровень AI-инженера</h3><p data-i18n="l4_d">Делегировать нейросетям большую часть работы: от продуктов до учебных и научных задач.</p></div></li>
+            <li class="reveal"><span>04</span><div><h3 data-i18n="l4_t">Уровень AI-инженера</h3><p data-i18n="l4_d">Делегировать нейросетям большую часть работы: от продуктов до учебных и научных задач.</p></div></li>
           </ol>
 
           <div class="ai__cta reveal">
             <a class="btn btn--gold" href="https://t.me/Uknow_AI" target="_blank" rel="noopener"><span data-i18n="ai_cta">Открыть канал</span> @Uknow_AI <span aria-hidden="true">↗</span></a>
-            <p class="note" data-i18n="ai_note">Новости, разборы, промпты и практика — для новичков и тех, кто идёт дальше.</p>
+            <p class="note" data-i18n="ai_note">Новости, разборы, промпты и практика для новичков и для тех, кто идёт дальше.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT LAB -->
+      <div class="wrap lab" id="lab">
+        <div class="lab__intro" data-calm>
+          <p class="eyebrow reveal"><span class="num">II·a</span> <span data-i18n="lab_eyebrow">Попробуй сам</span></p>
+          <h3 class="lab__title reveal" data-i18n="lab_title">Промпт <em>до и после.</em></h3>
+          <p class="reveal" data-i18n="lab_lead">ИИ отвечает ровно на то, о чём спросили. Общий запрос даёт общий ответ. Запрос с ролью, контекстом, задачей и форматом даёт текст, который можно сразу пускать в дело.</p>
+          <ul class="lab__parts reveal">
+            <li><b class="k1" data-i18n="lab_k1">Роль</b><span data-i18n="lab_k1d">кем должен быть ИИ</span></li>
+            <li><b class="k2" data-i18n="lab_k2">Контекст</b><span data-i18n="lab_k2d">что ему нужно знать</span></li>
+            <li><b class="k3" data-i18n="lab_k3">Задача</b><span data-i18n="lab_k3d">что именно сделать</span></li>
+            <li><b class="k4" data-i18n="lab_k4">Формат</b><span data-i18n="lab_k4d">каким должен быть ответ</span></li>
+          </ul>
+        </div>
+
+        <div class="lab__card reveal" data-calm>
+          <span class="tick tick--tl"></span><span class="tick tick--tr"></span><span class="tick tick--bl"></span><span class="tick tick--br"></span>
+          <div class="lab__bar">
+            <div class="lab__tabs" role="tablist" aria-label="Промпт до и после" data-i18n-aria="lab_tabs">
+              <button type="button" role="tab" id="lab-tab-before" aria-controls="lab-before" aria-selected="false" tabindex="-1" data-tab="before" data-i18n="lab_before">До</button>
+              <button type="button" role="tab" id="lab-tab-after" aria-controls="lab-after" aria-selected="true" data-tab="after" data-i18n="lab_after">После</button>
+            </div>
+            <span class="lab__file" aria-hidden="true">prompt.txt</span>
+          </div>
+          <div class="lab__pane" id="lab-before" role="tabpanel" aria-labelledby="lab-tab-before" hidden>
+            <p class="lab__prompt" data-i18n="lab_p_before">Напиши пост про нашу кофейню.</p>
+            <div class="lab__answer lab__answer--weak"><p class="lab__who" data-i18n="lab_ans">Ответ ИИ</p><p data-i18n="lab_a_before">Приходите в нашу кофейню! У нас самый вкусный кофе и уютная атмосфера. Ждём вас каждый день!</p></div>
+            <p class="lab__verdict lab__verdict--weak"><span aria-hidden="true">✕</span> <span data-i18n="lab_v_before">Получится общий текст, который подойдёт любой кофейне в мире.</span></p>
+          </div>
+          <div class="lab__pane" id="lab-after" role="tabpanel" aria-labelledby="lab-tab-after">
+            <p class="lab__prompt" data-i18n="lab_p_after"><b class="k1">Роль:</b> ты SMM-специалист небольшой кофейни в Фергане.<br /><b class="k2">Контекст:</b> мы открылись месяц назад, гости в основном студенты, по утрам у нас тихо.<br /><b class="k3">Задача:</b> напиши 3 варианта поста про скидку 20% на капучино до 12:00.<br /><b class="k4">Формат:</b> до 400 знаков, дружеский тон, без эмодзи, в конце позови зайти утром.</p>
+            <div class="lab__answer"><p class="lab__who" data-i18n="lab_ans2">Ответ ИИ · вариант 1 из 3</p><p data-i18n="lab_a_after">Утро до пар проходит лучше с капучино. До 12:00 он у нас на 20% дешевле, а в зале тихо: можно повторить конспект перед занятием. Заходи утром, мы рядом.</p></div>
+            <p class="lab__verdict"><span aria-hidden="true">✓</span> <span data-i18n="lab_v_after">Три готовых варианта под конкретную ситуацию. Остаётся выбрать один.</span></p>
+          </div>
+          <div class="lab__foot">
+            <button class="btn btn--ghost btn--sm lab__copy" type="button"><span data-i18n="lab_copy">Скопировать промпт</span></button>
+            <p class="note" data-i18n="lab_more">Больше разборов в канале <a href="https://t.me/Uknow_AI" target="_blank" rel="noopener">@Uknow_AI</a></p>
           </div>
         </div>
       </div>
@@ -188,75 +290,82 @@
     <!-- DIRECTIONS -->
     <section class="directions section" id="directions">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-calm>
           <p class="eyebrow reveal"><span class="num">III</span> <span data-i18n="dir_eyebrow">Направления</span></p>
-          <h2 class="title reveal" data-i18n="dir_title">Пять дверей <em>в одну систему.</em></h2>
-          <p class="lead reveal" data-i18n="dir_lead">Каждое направление — отдельный путь со своим темпом. Все сейчас в разработке: программы собираются, даты появятся, когда будет что показать.</p>
+          <h2 class="title reveal" data-i18n="dir_title">Пять дверей <em>в одну систему.</em></h2>
+          <p class="lead reveal" data-i18n="dir_lead">У каждого направления свой путь и свой темп. Все пять сейчас в разработке: программы собираются, даты появятся, когда будет что показать.</p>
         </div>
 
-        <ul class="arcade">
-          <li class="reveal"><button class="arch-card" type="button" data-dir="code">
-            <span class="arch"><img src="code-640.webp" width="640" height="960" loading="lazy" alt="" /></span>
-            <span class="arch-card__n">01 / CODE</span>
+        <ul class="arcade" data-calm>
+          <li class="reveal"><button class="arch-card" type="button" data-dir="code" aria-haspopup="dialog">
+            <span class="arch"><picture><source type="image/avif" srcset="code-640.avif" /><img src="code-640.webp" width="640" height="960" loading="lazy" decoding="async" alt="" /></picture></span>
+            <span class="arch-card__n">01 / CODE <span class="arch-card__soon" data-i18n="soon">· в разработке</span></span>
             <span class="arch-card__t" data-i18n="code_t">Программирование</span>
-            <span class="arch-card__d" data-i18n="code_s">От первой строки до продукта, которым пользуются.</span>
+            <span class="arch-card__d" data-i18n="code_s">От первой строки до продукта, которым пользуются.</span>
             <span class="arch-card__more"><span data-i18n="more">Подробнее</span> <span aria-hidden="true">↗</span></span>
           </button></li>
-          <li class="reveal"><button class="arch-card" type="button" data-dir="de">
-            <span class="arch"><img src="de-640.webp" width="640" height="960" loading="lazy" alt="" /></span>
-            <span class="arch-card__n">02 / DE</span>
+          <li class="reveal"><button class="arch-card" type="button" data-dir="de" aria-haspopup="dialog">
+            <span class="arch"><picture><source type="image/avif" srcset="de-640.avif" /><img src="de-640.webp" width="640" height="960" loading="lazy" decoding="async" alt="" /></picture></span>
+            <span class="arch-card__n">02 / DE <span class="arch-card__soon" data-i18n="soon">· в разработке</span></span>
             <span class="arch-card__t" data-i18n="de_t">Немецкий язык</span>
-            <span class="arch-card__d" data-i18n="de_s">Учёба, работа и жизнь в немецкоязычной среде.</span>
+            <span class="arch-card__d" data-i18n="de_s">Учёба, работа и жизнь в немецкоязычной среде.</span>
             <span class="arch-card__more"><span data-i18n="more">Подробнее</span> <span aria-hidden="true">↗</span></span>
           </button></li>
-          <li class="reveal"><button class="arch-card" type="button" data-dir="en">
-            <span class="arch"><img src="en-640.webp" width="640" height="960" loading="lazy" alt="" /></span>
-            <span class="arch-card__n">03 / EN</span>
+          <li class="reveal"><button class="arch-card" type="button" data-dir="en" aria-haspopup="dialog">
+            <span class="arch"><picture><source type="image/avif" srcset="en-640.avif" /><img src="en-640.webp" width="640" height="960" loading="lazy" decoding="async" alt="" /></picture></span>
+            <span class="arch-card__n">03 / EN <span class="arch-card__soon" data-i18n="soon">· в разработке</span></span>
             <span class="arch-card__t" data-i18n="en_t">Английский язык</span>
-            <span class="arch-card__d" data-i18n="en_s">Ключ к глобальным знаниям и общению.</span>
+            <span class="arch-card__d" data-i18n="en_s">Ключ к глобальным знаниям и общению.</span>
             <span class="arch-card__more"><span data-i18n="more">Подробнее</span> <span aria-hidden="true">↗</span></span>
           </button></li>
-          <li class="reveal"><button class="arch-card" type="button" data-dir="math">
-            <span class="arch"><img src="math-640.webp" width="640" height="960" loading="lazy" alt="" /></span>
-            <span class="arch-card__n">04 / MATH</span>
+          <li class="reveal"><button class="arch-card" type="button" data-dir="math" aria-haspopup="dialog">
+            <span class="arch"><picture><source type="image/avif" srcset="math-640.avif" /><img src="math-640.webp" width="640" height="960" loading="lazy" decoding="async" alt="" /></picture></span>
+            <span class="arch-card__n">04 / MATH <span class="arch-card__soon" data-i18n="soon">· в разработке</span></span>
             <span class="arch-card__t" data-i18n="math_t">Математика</span>
-            <span class="arch-card__d" data-i18n="math_s">Строгое мышление для инженерии, кода и ИИ.</span>
+            <span class="arch-card__d" data-i18n="math_s">Строгое мышление для инженерии, кода и ИИ.</span>
             <span class="arch-card__more"><span data-i18n="more">Подробнее</span> <span aria-hidden="true">↗</span></span>
           </button></li>
-          <li class="reveal"><button class="arch-card" type="button" data-dir="body">
-            <span class="arch"><img src="body-640.webp" width="640" height="960" loading="lazy" alt="" /></span>
-            <span class="arch-card__n">05 / BODY</span>
-            <span class="arch-card__t" data-i18n="body_t">Тренировки и здоровье</span>
-            <span class="arch-card__d" data-i18n="body_s">Сила и привычки на основе знаний.</span>
+          <li class="reveal"><button class="arch-card" type="button" data-dir="body" aria-haspopup="dialog">
+            <span class="arch"><picture><source type="image/avif" srcset="body-640.avif" /><img src="body-640.webp" width="640" height="960" loading="lazy" decoding="async" alt="" /></picture></span>
+            <span class="arch-card__n">05 / BODY <span class="arch-card__soon" data-i18n="soon">· в разработке</span></span>
+            <span class="arch-card__t" data-i18n="body_t">Тренировки и здоровье</span>
+            <span class="arch-card__d" data-i18n="body_s">Сила и привычки на основе знаний.</span>
             <span class="arch-card__more"><span data-i18n="more">Подробнее</span> <span aria-hidden="true">↗</span></span>
           </button></li>
         </ul>
+        <div class="arcade__nav" aria-hidden="true">
+          <span class="arcade__bar"><i></i></span>
+          <span class="arcade__hint"><span data-i18n="swipe">Листай</span> <b>→</b></span>
+        </div>
       </div>
     </section>
 
     <!-- STRATEGY -->
     <section class="strategy section" id="strategy">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-calm>
           <p class="eyebrow reveal"><span class="num">IV</span> <span data-i18n="st_eyebrow">Стратегия</span></p>
-          <h2 class="title reveal" data-i18n="st_title">Одна цель. <em>Два шага к ней.</em></h2>
+          <h2 class="title reveal" data-i18n="st_title">Одна цель. <em>Два шага к ней.</em></h2>
         </div>
 
         <div class="plan">
           <div class="plan__method">
             <figure class="frame plan__road reveal">
               <span class="tick tick--tl"></span><span class="tick tick--tr"></span><span class="tick tick--bl"></span><span class="tick tick--br"></span>
-              <img src="road.webp" width="800" height="1200" loading="lazy" alt="Мраморный путник в халате из адраса идёт по Шёлковому пути, вымощенному светящимися дорожками, к горам и каравану" />
-              <figcaption class="label"><b>FIG. IV</b> <span data-i18n="road_fig">Метод · Шёлковый путь</span></figcaption>
+              <picture>
+                <source type="image/avif" srcset="road.avif" />
+                <img src="road.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Мраморный путник в халате из адраса идёт по Шёлковому пути, вымощенному светящимися дорожками, к горам и каравану" data-i18n-alt="alt_road" />
+              </picture>
+              <figcaption class="label" data-calm><b>FIG. IV</b> <span data-i18n="road_fig">Метод · Шёлковый путь</span></figcaption>
               <span class="plan__tag" data-i18n="st_method">Метод</span>
             </figure>
-            <div class="plan__steps">
+            <div class="plan__steps" data-calm>
               <article class="step reveal">
                 <span class="step__n">I</span>
                 <div>
                   <p class="step__k" data-i18n="st_s1_k">Точка старта</p>
                   <h3 data-i18n="st_s1_t">Узбекистан</h3>
-                  <p data-i18n="st_s1_d">Уверенный старт дома: первые программы, первые ученики, честная обратная связь и проверка форматов.</p>
+                  <p data-i18n="st_s1_d">Уверенный старт дома: первые программы, первые ученики, честная обратная связь и проверка форматов.</p>
                 </div>
               </article>
               <article class="step reveal">
@@ -264,7 +373,7 @@
                 <div>
                   <p class="step__k" data-i18n="st_s2_k">Расширение</p>
                   <h3 data-i18n="st_s2_t">Центральная Азия</h3>
-                  <p data-i18n="st_s2_d">Когда модель работает, она выходит за границы: на весь регион и русскоязычную аудиторию СНГ.</p>
+                  <p data-i18n="st_s2_d">Когда модель работает, она выходит за границы: на весь регион и русскоязычную аудиторию СНГ.</p>
                 </div>
               </article>
             </div>
@@ -280,11 +389,14 @@
           </svg>
 
           <article class="goal reveal">
-            <img src="portal.webp" width="800" height="1200" loading="lazy" alt="" />
-            <div class="goal__inner">
+            <picture class="goal__media">
+              <source type="image/avif" srcset="portal.avif" />
+              <img src="portal.webp" width="800" height="1200" loading="lazy" decoding="async" alt="" />
+            </picture>
+            <div class="goal__inner" data-calm>
               <p class="plan__tag plan__tag--goal" data-i18n="st_goal">Цель</p>
               <h3 data-i18n="st_goal_t">Доступная образовательная экосистема</h3>
-              <p data-i18n="st_goal_d">Ресурс для студентов и всех, кто хочет расти. Не набор курсов, а среда, где знания, практика и люди связаны между собой.</p>
+              <p data-i18n="st_goal_d">Ресурс для студентов и для всех, кто хочет расти. Среда, где знания, практика и люди связаны между собой.</p>
               <p class="goal__k" data-i18n="st_goal_k">Потенциал интеграции</p>
               <ul class="chips">
                 <li data-i18n="chip1">Школы</li><li data-i18n="chip2">Колледжи</li><li data-i18n="chip3">Университеты</li><li data-i18n="chip4">Магистратура</li>
@@ -292,18 +404,24 @@
             </div>
           </article>
         </div>
-        <p class="footnote reveal" data-i18n="st_note">Это долгосрочное видение. Этапы и сроки уточняются по мере развития проекта.</p>
+        <p class="footnote reveal" data-calm data-i18n="st_note">Это долгосрочное видение. Этапы и сроки уточняются по мере развития проекта.</p>
       </div>
     </section>
 
     <!-- REGISTAN -->
-    <section class="panorama" aria-label="Регистан">
-      <img src="registan.webp" width="1536" height="1024" loading="lazy" alt="Мраморный бюст в шёлковом халате на фоне ночного Регистана с полумесяцем" />
-      <div class="panorama__text">
-        <p class="eyebrow reveal" data-i18n="pano_eyebrow">Откуда мы</p>
-        <h2 class="reveal" data-i18n="pano_title">Старт — <em>Узбекистан.</em><br />Горизонт — вся Центральная Азия.</h2>
+    <section class="panorama" aria-labelledby="pano-title">
+      <div class="panorama__media">
+        <span class="tick tick--tl"></span><span class="tick tick--tr"></span><span class="tick tick--bl"></span><span class="tick tick--br"></span>
+        <picture>
+          <source type="image/avif" srcset="registan.avif" />
+          <img src="registan.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Мраморный бюст в шёлковом халате на фоне ночного Регистана с полумесяцем" data-i18n-alt="alt_pano" />
+        </picture>
       </div>
-      <p class="label panorama__label"><b>FIG. V</b> <span data-i18n="pano_fig">Ночь Регистана</span></p>
+      <div class="panorama__text" data-calm>
+        <p class="eyebrow reveal" data-i18n="pano_eyebrow">Откуда мы</p>
+        <h2 class="reveal" id="pano-title" data-i18n="pano_title">Старт в <em>Узбекистане.</em><br />На горизонте вся Центральная Азия.</h2>
+      </div>
+      <p class="label panorama__label" data-calm><b>FIG. V</b> <span data-i18n="pano_fig">Ночь Регистана</span></p>
     </section>
 
     <!-- FOUNDER -->
@@ -312,18 +430,21 @@
         <figure class="poster reveal">
           <div class="poster__disc"></div>
           <div class="poster__word" aria-hidden="true">LARINUM</div>
-          <img class="poster__cut" src="founder-cut.webp" width="1000" height="1000" loading="lazy" alt="Образ основателя: юноша в тюбетейке, очках, наушниках, худи и чапане из адраса" />
-          <figcaption class="label"><b>FIG. VI</b> <span data-i18n="f_fig">Студент нового времени · образ</span></figcaption>
-          <span class="poster__meta" aria-hidden="true">FERGANA · UZ<br />40.38° N</span>
+          <picture>
+            <source type="image/avif" srcset="founder-cut.avif" />
+            <img class="poster__cut" src="founder-cut.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Образ основателя: юноша в тюбетейке, очках, наушниках, худи и чапане из адраса" data-i18n-alt="alt_founder" />
+          </picture>
+          <figcaption class="label" data-calm><b>FIG. VI</b> <span data-i18n="f_fig">Студент нового времени · образ</span></figcaption>
+          <span class="poster__meta" aria-hidden="true">FERGANA · UZ<br />40.38° N</span>
         </figure>
-        <div class="founder__body">
+        <div class="founder__body" data-calm>
           <p class="eyebrow reveal"><span class="num">V</span> <span data-i18n="f_eyebrow">Основатель</span></p>
           <h2 class="title reveal" data-i18n="f_name">Тимур Исмаилов</h2>
-          <p class="founder__role reveal" data-i18n="f_role">Larinum · студент ФерГТУ, направление «Искусственный интеллект»</p>
+          <p class="founder__role reveal" data-i18n="f_role">Автор бренда Larinum · студент ФерГТУ, направление «Искусственный интеллект»</p>
           <blockquote class="quote reveal">
-            <p data-i18n="f_quote">«Я хочу создать не очередной курс, а собственную образовательную экосистему — ресурс, который помогает человеку учиться, расти и создавать новое».</p>
+            <p data-i18n="f_quote">«Я хочу создать собственную образовательную экосистему: ресурс, который помогает человеку учиться, расти и создавать новое».</p>
           </blockquote>
-          <p class="reveal" data-i18n="f_text">Тимур совмещает учёбу с работой над Uknow и собственными продуктами. Его интересуют ИИ, программирование и маркетинг — и всегда больше в роли того, кто создаёт, чем того, кто просто потребляет информацию.</p>
+          <p class="reveal" data-i18n="f_text">Тимур совмещает учёбу с работой над Uknow и собственными продуктами. Его интересуют ИИ, программирование и маркетинг, причём всегда со стороны того, кто создаёт.</p>
           <ul class="triad reveal">
             <li><span>I</span><b data-i18n="f_v1">Мышление</b></li>
             <li><span>II</span><b data-i18n="f_v2">Дисциплина</b></li>
@@ -337,30 +458,43 @@
     <section class="faq section" aria-labelledby="faq-title">
       <div class="wrap faq__grid">
         <div class="faq__side">
-          <p class="eyebrow reveal"><span class="num">VI</span> <span data-i18n="faq_eyebrow">Вопросы</span></p>
-          <h2 class="title reveal" id="faq-title" data-i18n="faq_title">Коротко <em>о главном.</em></h2>
+          <div data-calm>
+            <p class="eyebrow reveal"><span class="num">VI</span> <span data-i18n="faq_eyebrow">Вопросы</span></p>
+            <h2 class="title reveal" id="faq-title" data-i18n="faq_title">Коротко <em>о главном.</em></h2>
+          </div>
           <figure class="frame faq__img reveal">
             <span class="tick tick--tl"></span><span class="tick tick--tr"></span><span class="tick tick--bl"></span><span class="tick tick--br"></span>
-            <img src="wise.webp" width="800" height="1200" loading="lazy" alt="Чёрно-белый мраморный мыслитель в адрасе, вокруг головы светится золотая сеть, похожая на нейросеть" />
-            <figcaption class="label"><b>FIG. VII</b> <span data-i18n="faq_fig">Мыслитель · нейросеть вокруг</span></figcaption>
+            <picture>
+              <source type="image/avif" srcset="wise.avif" />
+              <img src="wise.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Чёрно-белый мраморный мыслитель в адрасе, вокруг головы светится золотая сеть, похожая на нейросеть" data-i18n-alt="alt_wise" />
+            </picture>
+            <figcaption class="label" data-calm><b>FIG. VII</b> <span data-i18n="faq_fig">Мыслитель · нейросеть вокруг</span></figcaption>
           </figure>
         </div>
-        <div class="faq__list">
+        <div class="faq__list" data-calm>
           <details class="reveal">
             <summary data-i18n="q1">Когда стартуют направления?</summary>
-            <p data-i18n="a1">Uknow AI уже работает в формате Telegram-канала. Остальные направления в разработке. Даты появятся, когда программы будут готовы, а не раньше.</p>
+            <p data-i18n="a1">Uknow AI уже работает в формате Telegram-канала. Остальные направления в разработке. Даты объявим, когда программы будут готовы.</p>
           </details>
           <details class="reveal">
             <summary data-i18n="q2">Это онлайн или очно?</summary>
-            <p data-i18n="a2">И так, и так. Очно — в Узбекистане, там, где есть живые занятия. Онлайн — по всему СНГ, включая Узбекистан, из любого города.</p>
+            <p data-i18n="a2">И так, и так. Очно в Узбекистане, там, где проходят живые занятия. Онлайн по всему СНГ, включая Узбекистан, из любого города.</p>
           </details>
           <details class="reveal">
-            <summary data-i18n="q3">Я совсем новичок. Мне подойдёт?</summary>
-            <p data-i18n="a3">Да. Траектория строится от твоего уровня: от первых шагов до задач для тех, кто уже уверенно работает.</p>
+            <summary data-i18n="q6">Для кого Uknow?</summary>
+            <p data-i18n="a6">Для школьников, студентов и взрослых, которым знания нужны для дела: для учёбы, работы или своего проекта. Начать можно с любого уровня.</p>
           </details>
           <details class="reveal">
-            <summary data-i18n="q4">Как узнать о запуске первым?</summary>
-            <p data-i18n="a4">Подписаться на @Uknow_AI в Telegram. Новости обо всех направлениях появятся там.</p>
+            <summary data-i18n="q3">Я совсем новичок. Мне подойдёт?</summary>
+            <p data-i18n="a3">Да. Траектория строится от твоего уровня: от первых шагов до задач для тех, кто уже уверенно работает.</p>
+          </details>
+          <details class="reveal">
+            <summary data-i18n="q5">Сколько это стоит?</summary>
+            <p data-i18n="a5">Канал Uknow AI бесплатный. Цены на программы появятся вместе с самими программами.</p>
+          </details>
+          <details class="reveal">
+            <summary data-i18n="q4">Как узнать о запуске первым?</summary>
+            <p data-i18n="a4">Подписаться на @Uknow_AI в Telegram. Новости обо всех направлениях появятся там.</p>
           </details>
         </div>
       </div>
@@ -368,45 +502,58 @@
 
     <!-- CTA -->
     <section class="cta" id="contact">
-      <img class="cta__img" src="cta.webp" width="900" height="1350" loading="lazy" alt="Крылатый мраморный вестник в шарфе из адраса запускает в звёздное небо золотой бумажный самолётик" />
-      <div class="wrap cta__inner">
+      <div class="cta__media">
+        <picture>
+          <source type="image/avif" srcset="cta.avif" />
+          <img class="cta__img" src="cta.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Крылатый мраморный вестник в шарфе из адраса запускает в звёздное небо золотой бумажный самолётик" data-i18n-alt="alt_cta" />
+        </picture>
+      </div>
+      <div class="wrap cta__head" data-calm>
         <p class="eyebrow reveal" data-i18n="cta_eyebrow">Следующий шаг</p>
         <h2 class="cta__title reveal" data-i18n="cta_title">Начни <em>сегодня.</em></h2>
-        <p class="lead reveal" data-i18n="cta_lead">Канал Uknow AI — это уже работающая часть экосистемы. Разборы, промпты и практика, которые можно применить в тот же вечер.</p>
-        <a class="cta__link reveal" href="https://t.me/Uknow_AI" target="_blank" rel="noopener">@Uknow_AI <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="label cta__label"><b>FIG. VIII</b> <span data-i18n="cta_fig">Вестник · сигнал отправлен</span></p>
+      <div class="wrap cta__body" data-calm>
+        <p class="lead reveal" data-i18n="cta_lead">Канал Uknow AI уже работает. В нём разборы, промпты и практика, которые можно применить в тот же вечер.</p>
+        <div class="cta__row reveal">
+          <a class="cta__link" href="https://t.me/Uknow_AI" target="_blank" rel="noopener">@Uknow_AI <span aria-hidden="true">↗</span></a>
+          <figure class="cta__qr">
+            <img src="qr-uknow-ai.svg" width="120" height="120" loading="lazy" alt="QR-код канала @Uknow_AI в Telegram" data-i18n-alt="alt_qr" />
+            <figcaption class="label" data-i18n="qr_cap">Наведи камеру телефона</figcaption>
+          </figure>
+        </div>
+        <a class="btn btn--gold cta__btn reveal" href="https://t.me/Uknow_AI" target="_blank" rel="noopener"><span data-i18n="ai_cta">Открыть канал</span> <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="label cta__label" data-calm><b>FIG. VIII</b> <span data-i18n="cta_fig">Вестник · сигнал отправлен</span></p>
     </section>
   </main>
 
   <footer class="footer">
     <div class="band__ikat"></div>
-    <div class="footer__mega" aria-hidden="true">UKNOW</div>
-    <div class="wrap footer__grid">
-      <a class="logo logo--lg" href="#top" aria-label="Uknow — наверх"><span class="logo__u">U</span>know<span class="logo__dot"></span></a>
-      <p data-i18n="footer_about">Образовательная экосистема из Узбекистана. ИИ, код, языки, математика и тело.</p>
+    <a class="footer__mega" href="#top" aria-label="Uknow, наверх" data-i18n-aria="aria_top">Uknow.</a>
+    <div class="wrap footer__grid" data-calm>
+      <p data-i18n="footer_about">Образовательная экосистема из Узбекистана. ИИ, код, языки, математика и тело.</p>
       <nav aria-label="Ссылки в подвале">
         <a href="#idea" data-i18n="nav_idea">Идея</a>
         <a href="#directions" data-i18n="nav_dir">Направления</a>
         <a href="#strategy" data-i18n="nav_strategy">Стратегия</a>
         <a href="https://t.me/Uknow_AI" target="_blank" rel="noopener">Telegram ↗</a>
       </nav>
-      <p class="footer__copy">© <span id="year">2026</span> Uknow · Larinum</p>
+      <p class="footer__copy">© <span id="year">2026</span> Uknow · Larinum</p>
     </div>
   </footer>
 
   <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal__top"><button class="modal__close" type="button" aria-label="Закрыть" data-i18n-aria="close" data-close>✕</button></div>
     <div class="modal__grid">
-      <div class="modal__img arch"><img id="modal-img" src="data:," alt="" width="1024" height="1536" /></div>
+      <div class="modal__img arch"><picture><source id="modal-avif" type="image/avif" srcset="code.avif" /><img id="modal-img" src="code.webp" alt="" width="1024" height="1536" loading="lazy" decoding="async" /></picture></div>
       <div class="modal__body">
-        <button class="modal__close" type="button" aria-label="Закрыть" data-close>✕</button>
-        <p class="arch-card__n" id="modal-n"></p>
+        <div class="modal__meta"><p class="arch-card__n" id="modal-n"></p><p class="status" data-i18n="status_dev">В разработке</p></div>
         <h2 id="modal-title"></h2>
         <p class="modal__lead" id="modal-lead"></p>
         <p id="modal-text"></p>
         <ul class="modal__list" id="modal-list"></ul>
-        <p class="status" data-i18n="status_dev">В разработке</p>
-        <a class="btn btn--gold" href="https://t.me/Uknow_AI" target="_blank" rel="noopener"><span data-i18n="modal_cta">Узнать о запуске в Telegram</span> <span aria-hidden="true">↗</span></a>
+        <p class="note" id="modal-note"></p>
+        <a class="btn btn--gold" href="https://t.me/Uknow_AI" target="_blank" rel="noopener"><span data-i18n="modal_cta">Узнать о запуске в Telegram</span> <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </dialog>
